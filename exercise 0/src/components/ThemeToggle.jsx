@@ -1,11 +1,13 @@
-import { memo } from 'react';
+import { memo, Profiler } from 'react';
 import { useAppDispatch } from '../context/useAppContext.js';
 import { actionTypes } from '../state/initialState.js';
+import { reportThemeRender } from '../lib/reportThemeRender.js';
 
 // A dispatch-only consumer: CSS follows dataset.theme without subscribing here.
 export const ThemeToggle = memo(function ThemeToggle() {
   const dispatch = useAppDispatch();
   return (
+    <Profiler id="ThemeToggle" onRender={reportThemeRender}>
     <button
       className="theme-toggle"
       type="button"
@@ -19,5 +21,6 @@ export const ThemeToggle = memo(function ThemeToggle() {
       </svg>
       <span>Giao diện</span>
     </button>
+    </Profiler>
   );
 });

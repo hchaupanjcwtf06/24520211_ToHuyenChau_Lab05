@@ -53,7 +53,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] A08: Add dispatch-only accessible ThemeToggle.
 - [x] A09: Synchronize document theme in a cleanup-safe effect.
 - [x] A10: Add accessible tab navigation and exercise workspace shell.
-- [ ] A11: Add Profiler regression coverage for dispatch isolation.
+- [x] A11: Add Profiler regression coverage for dispatch isolation.
 - [ ] A12: Document the Lab04 → Lab05 migration and Exercise 0.1 checks.
 
 ## Exercise 0.2 — incremental commits
@@ -100,3 +100,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A09: StrictMode replay, DOM updates and unmount restoration passed.
 
 - A10: Workspace heading, navigation semantics and tab round-trip integration passed.
+
+- A11: React Profiler callbacks show zero theme commits during sibling and parent state updates; opt-in browser console diagnostics added.

@@ -73,7 +73,7 @@
 - [x] A07: Implement accessible room navigation and responsive chat workspace.
 - [x] A08: Implement stable-ID message rendering, room isolation and safe text output.
 - [x] A09: Implement dispatch-only composer with pending/error handling.
-- [ ] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
+- [x] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
 - [ ] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
 - [ ] A12: Finalize documented verification and user screenshot instructions.
 
@@ -125,3 +125,5 @@
 - A08: Safe text rendering passed: injected HTML stays literal text; message elements expose stable document IDs.
 
 - A09: Composer preserves drafts on failed sends and prevents duplicate submission while pending.
+
+- A10: Regression tests passed: aborted stale snapshots cannot hydrate or clear current loading; Firebase listener failures settle the session.

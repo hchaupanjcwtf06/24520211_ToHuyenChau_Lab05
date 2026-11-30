@@ -50,7 +50,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] A05: Declare separate state and dispatch contexts.
 - [x] A06: Implement reducer-backed AppProvider.
 - [x] A07: Add guarded context hooks and provider tests.
-- [ ] A08: Add dispatch-only accessible ThemeToggle.
+- [x] A08: Add dispatch-only accessible ThemeToggle.
 - [ ] A09: Synchronize document theme in a cleanup-safe effect.
 - [ ] A10: Add accessible tab navigation and exercise workspace shell.
 - [ ] A11: Add Profiler regression coverage for dispatch isolation.
@@ -94,3 +94,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A06: Provider integration test passed: dispatch updates the separate state channel.
 
 - A07: Provider-boundary errors and dispatch identity checks passed.
+
+- A08: Native button naming and two-way theme dispatch integration passed.

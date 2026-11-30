@@ -1,0 +1,3 @@
+import { expect,it } from 'vitest';
+import { detectWebMcp } from '../src/agent/capabilities.js';
+it('detects current and legacy APIs without changing global capabilities',()=>{const context={registerTool:()=>{}};expect(detectWebMcp({document:{modelContext:context},navigator:{},secure:true}).mode).toBe('current');expect(detectWebMcp({document:{},navigator:{modelContext:{...context,unregisterTool:()=>{}}},secure:true}).mode).toBe('legacy');expect(detectWebMcp({document:{},navigator:{},secure:true}).supported).toBe(false);expect(detectWebMcp({document:{modelContext:context},secure:false}).supported).toBe(false);});

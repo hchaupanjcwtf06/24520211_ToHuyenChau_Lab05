@@ -6,7 +6,7 @@
 - [x] Prepare evidence demonstration dataset.
 - [x] Implement searchEvidenceClips tool.
 - [ ] Register WebMCP read-only tool.
-- [ ] Implement browser feature detection.
+- [x] Implement browser feature detection.
 - [ ] Implement lifecycle cleanup.
 
 ## Exercise 3.2
@@ -52,7 +52,7 @@
 - [x] A02: Define immutable evidence fixtures with stable IDs and provenance.
 - [x] A03: Implement validated, deterministic read-only evidence search.
 - [x] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
-- [ ] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
+- [x] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
 - [ ] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
 - [ ] A07: Integrate stable React registration lifecycle and session-scoped tools.
 - [ ] A08: Add an accessible human evidence-search interface using the same query logic.
@@ -90,3 +90,5 @@
 - A03: Player/map filtering, deterministic results, isolated copies, limits and malformed input rejection passed.
 
 - A04: JSON schema, read-only annotations, structured input errors and cancellation passed.
+
+- A05: Feature detection covers current document API, legacy navigator API, unsupported and insecure contexts without global polyfills.

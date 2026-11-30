@@ -59,7 +59,7 @@
 - [x] B08: Broadcast inserted messages from MongoDB Change Streams only.
 - [x] B09: Add stream error recovery/resume and shutdown cleanup.
 - [x] B10: Integrate startup, database, stream health and graceful shutdown.
-- [ ] B11: Verify real replica-set persistence, stream routing and auth boundaries.
+- [x] B11: Verify real replica-set persistence, stream routing and auth boundaries.
 - [ ] B12: Document backend setup/results and actual AI failure audit.
 
 ## Exercise 2.1 — incremental tasks
@@ -103,3 +103,5 @@
 - B09: Recovery tests passed: resume after last delivered token, replay failed publication, cleanup after initialization failure.
 
 - B10: Health returns 503 during degraded stream; production refuses missing real service credentials.
+
+- B11: 25 concurrent authenticated posts persisted as unique documents and produced 25 insert broadcasts on a real replica set.

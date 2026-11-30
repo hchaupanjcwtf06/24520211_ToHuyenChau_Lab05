@@ -8,5 +8,5 @@ test('native WebMCP executes read-only search and unregisters on logout',async({
 });
 test('unsupported native API keeps human evidence search usable',async({page})=>{
  await page.addInitScript(()=>{Object.defineProperty(document,'modelContext',{value:undefined});Object.defineProperty(navigator,'modelContext',{value:undefined});});
- await page.goto('/');await page.locator('.evidence-panel summary').click();await expect(page.getByText('Tra cứu trực tiếp · WebMCP chưa khả dụng',{exact:true})).toBeVisible();await page.getByLabel('Tuyển thủ',{exact:true}).fill('TanVuu');await expect(page.getByText('6 tư liệu phù hợp')).toBeVisible();await page.getByLabel('Bản đồ',{exact:true}).selectOption('Erangel');await expect(page.getByText('2 tư liệu phù hợp')).toBeVisible();
+ await page.goto('/');await page.locator('.evidence-panel summary').click();await expect(page.getByText('Tra cứu trực tiếp · WebMCP chưa khả dụng',{exact:true})).toBeVisible();await page.getByLabel('Tuyển thủ',{exact:true}).fill('TanVuu');await expect(page.getByText('6 tư liệu phù hợp')).toBeVisible();await page.getByRole('combobox',{name:'Bản đồ',exact:true}).selectOption('Erangel');await expect(page.getByText('2 tư liệu phù hợp')).toBeVisible();
 });

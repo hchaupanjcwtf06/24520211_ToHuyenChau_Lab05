@@ -148,3 +148,11 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - The supplied PDF uses an early navigator-based WebMCP proposal. Actual Chrome 158 capability probing found `document.modelContext` with `registerTool/getTools/executeTool`, without `navigator.modelContext`. Implemented feature detection, current inputSchema/annotations and registration AbortSignal, retaining a separately tested legacy adapter.
 - Native read-only execution and logout cleanup passed on the installed Chrome; no fabricated browser API or production polyfill was used. Official current and early API references are in README.
 - Evidence search uses the existing user-approved demonstration fixtures, not invented real telemetry or player event history.
+
+
+## Exercise 3 · observed corrections during consent integration
+
+- A Playwright exact-label lookup for the evidence map select timed out despite the browser exposing the correct combobox name. Changed the locator to `getByRole('combobox', {name:'Bản đồ', exact:true})`. The corrected native/unsupported search checks passed; application search behavior did not need alteration. The earlier A11 native search/cleanup check passed immediately; the unsupported-browser acceptance locator was corrected before final verification.
+- React's strict lint rejected a mutable `active` variable captured inside a render-time memo. Moved the imperative lifecycle state into the external `createSupportScope` factory. Scope activation/deactivation supports StrictMode effect replay; changed rooms invalidate stale tool callbacks. No lint rule was suppressed.
+- One ad hoc test command duplicated the script's existing `--configLoader native` option, so the CLI rejected it before running tests. The task runner uses the single configured option; subsequent targeted checks passed.
+- Native Chrome checks verified that rejected requests, synthetic approval clicks, invalid fields, cross-room requests and canceled pending approval produce zero POST requests. Approved native execution produced one persisted document and delivered it to the second tab. These use native WebMCP with an explicitly injected test identity/local Pusher broker; hosted service verification is recorded separately.

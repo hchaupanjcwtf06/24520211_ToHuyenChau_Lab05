@@ -14,7 +14,7 @@
 - [x] Implement sendSupportMessage tool.
 - [x] Validate tool input.
 - [x] Enforce human-in-the-loop approval.
-- [ ] Prevent unauthorized mutations.
+- [x] Prevent unauthorized mutations.
 - [x] Implement llms.txt.
 - [x] Integrate Tailwind CSS and Lucide icons.
 
@@ -23,7 +23,7 @@
 - [x] Integrate Firebase and realtime chat.
 - [ ] Verify Change Stream recovery.
 - [x] Verify read-only tool execution.
-- [ ] Verify rejected agent action.
+- [x] Verify rejected agent action.
 - [ ] Verify approved agent action.
 - [ ] Verify one WebSocket across 10 messages.
 - [ ] Verify accessibility.
@@ -71,7 +71,7 @@
 - [x] B06: Register mutation tool with session/room lifecycle and stale-call guards.
 - [x] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
 - [x] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
-- [ ] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
+- [x] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
 - [ ] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
 - [ ] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
 - [ ] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
@@ -122,3 +122,5 @@
 - B07: Tailwind Vite build and approval dialog tests passed; dialogs use CSS Modules, visible focus and 44px controls with imported Lucide icons.
 
 - B08: llms.txt schema/endpoint/budget tests passed; public directory distinguishes tool limits, bearer auth and approval rules.
+
+- B09: Native Chrome denial, forged fields, wrong room, abort and synthetic approval produced zero POSTs; unit tests verify write quotas, fail-closed interaction and StrictMode lifecycle.

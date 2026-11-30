@@ -53,7 +53,7 @@
 - [x] B02: Validate environment configuration and document example variables.
 - [x] B03: Implement EvidenceReel schema with numeric counters and timestamps.
 - [x] B04: Implement GET reels collection and detail routes.
-- [ ] B05: Implement atomic PATCH endorsement and API error handling.
+- [x] B05: Implement atomic PATCH endorsement and API error handling.
 - [ ] B06: Add MongoDB connection/startup/shutdown lifecycle.
 - [ ] B07: Add non-destructive seed command and deterministic fixture records.
 - [ ] B08: Add isolated local MongoDB development launcher.
@@ -95,3 +95,5 @@
 - B03: Schema tests passed for required fields, local media paths, numeric defaults, min validation, timestamps and indexes.
 
 - B04: GET contract tests passed for stable ordering, valid IDs, malformed IDs and absent records.
+
+- B05: Atomic operator/options and overposting protection verified; no read-modify-save path exists.

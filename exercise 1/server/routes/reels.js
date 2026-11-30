@@ -16,5 +16,12 @@ export function createReelRouter(Reel = EvidenceReel) {
     if (!reel) return res.status(404).json({ error: 'Reel not found' });
     res.json(reel);
   });
+  router.patch('/:id/endorse', async (req, res) => {
+    if (req.body && Object.keys(req.body).length) return res.status(400).json({ error: 'Endorsement accepts no editable fields' });
+    const updated = await Reel.findByIdAndUpdate(req.params.id,
+      { $inc: { endorsements: 1 } }, { new: true, runValidators: true });
+    if (!updated) return res.status(404).json({ error: 'Reel not found' });
+    res.json(updated);
+  });
   return router;
 }

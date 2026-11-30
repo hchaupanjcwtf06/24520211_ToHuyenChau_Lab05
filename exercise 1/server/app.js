@@ -13,6 +13,9 @@ export function createApp({ Reel } = {}) {
   app.use('/api/v2/reels', createReelRouter(Reel));
   app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not found' }));
   app.use((error, _req, res, _next) => {
+    if (error instanceof mongoose.Error.ValidationError) return res.status(422).json({ error: 'Invalid reel data' });
+    if (error instanceof mongoose.Error.CastError) return res.status(400).json({ error: 'Invalid reel ID' });
+    if (error.name === 'MongoServerSelectionError' || error.name === 'MongoNetworkError') return res.status(503).json({ error: 'Database unavailable' });
     res.status(error.status || 500).json({ error: error.status && error.status < 500 ? error.message : 'Internal server error' });
   });
   return app;

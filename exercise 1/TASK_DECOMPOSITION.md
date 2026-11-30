@@ -158,10 +158,12 @@
 ## Follow-up: user-provided videos
 
 - [x] V01: Inspect the three original MOV files, record actual stream metadata and protect raw originals from Git.
-- [ ] V02: Convert the first up-to-60 seconds of each source to browser-compatible portrait MP4, preserve honest FPS metadata, and verify decoded outputs.
+- [x] V02: Convert the first up-to-60 seconds of each source to browser-compatible portrait MP4, preserve honest FPS metadata, and verify decoded outputs.
 - [ ] V03: Replace Exercise 1 feed media and migrate existing local records without resetting IDs or endorsement counters; do not invent clip identities or telemetry.
 - [ ] V04: Verify real browser playback, duration, seeking, scroll/pause, mobile layout and document actual source limitations; update shared README/audit and push.
 
 - Video plan: user authorized importing exactly the three files in root `video/`, taking 00:00–01:00 when longer than one minute. Preserve all original bytes. Source player/map/credit information is not yet supplied and must not be guessed.
 
 - V01 result: source files (sorted by filename) are 94.6s H.264 576×1026, 52.3s HEVC 576×1024 and 68.266667s H.264 576×1012. All three are 30fps with AAC audio. Source SHA-256 manifest recorded locally; root `video/` is ignored. Actual first-frame previews inspected; source clips are unrelated to the earlier esports demonstration labels.
+
+- V02 result: user-clip-01/02/03.mp4 are H.264/yuv420p + AAC, 576×1024 at native 30fps; durations 60/52.3/60 seconds and decoded frame counts 1800/1569/1800. Fit/pad preserves content instead of cropping. Source hashes unchanged. Active manifest records measured metadata; generated 60fps demos keep a separate demo manifest. User clarified any clip is acceptable for this demo; neutral Video 01/02/03 labels will avoid the old esports claims.

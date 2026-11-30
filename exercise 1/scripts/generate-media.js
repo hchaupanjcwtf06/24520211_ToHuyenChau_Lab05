@@ -29,4 +29,4 @@ for (const scene of scenes) {
   manifest.push({ file: `${scene.name}.mp4`, width: 540, height: 960, fps: 60, frames: 360, seconds: 6, provenance: 'Generated local demo; illustrative telemetry only' });
   console.info(`Verified ${scene.name}: 60fps, 360 decoded frames.`);
 }
-await writeFile(`${output}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
+await writeFile(`${output}/demo-manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);

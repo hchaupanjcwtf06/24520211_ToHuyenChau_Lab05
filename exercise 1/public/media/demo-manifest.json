@@ -1,0 +1,29 @@
+[
+  {
+    "file": "demo-erangel.mp4",
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6,
+    "provenance": "Generated local demo; illustrative telemetry only"
+  },
+  {
+    "file": "demo-miramar.mp4",
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6,
+    "provenance": "Generated local demo; illustrative telemetry only"
+  },
+  {
+    "file": "demo-taego.mp4",
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 360,
+    "seconds": 6,
+    "provenance": "Generated local demo; illustrative telemetry only"
+  }
+]

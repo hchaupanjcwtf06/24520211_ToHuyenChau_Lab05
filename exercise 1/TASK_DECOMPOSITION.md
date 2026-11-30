@@ -44,12 +44,12 @@
 - Keep one root README and AI_FAILURE_AUDIT for the repository.
 - More than 10 meaningful commits per subexercise; update this plan in every implementation commit and push each completed task.
 - User captures submission screenshots; no evidence PDF is required.
-- Video source: awaiting user choice between generated 60fps demo clips and user-supplied footage.
+- Video source: user approved generated 60fps demo clips. They will not be represented as real PUBG/handcam footage in documentation.
 - MongoDB executable found locally; use a separate project-local development/test database, without inventing credentials or touching existing databases.
 
 ## Exercise 1.2 — backend incremental tasks
 
-- [ ] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
+- [x] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
 - [ ] B02: Validate environment configuration and document example variables.
 - [ ] B03: Implement EvidenceReel schema with numeric counters and timestamps.
 - [ ] B04: Implement GET reels collection and detail routes.
@@ -87,3 +87,5 @@
 - [ ] Strict lint, tests and production build pass.
 - [ ] Lab04 unchanged/untracked and Exercise 0 preserved.
 - [ ] Shared README/audit updated; screenshot capture delegated to user.
+
+- B01: Required stack imports verified; strict lint and initial production build pass.

@@ -68,7 +68,7 @@
 - [x] B03: Build an accessible approval dialog with exact room/message preview.
 - [x] B04: Implement client.requestUserInteraction consent before any mutation request.
 - [x] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
-- [ ] B06: Register mutation tool with session/room lifecycle and stale-call guards.
+- [x] B06: Register mutation tool with session/room lifecycle and stale-call guards.
 - [ ] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
 - [ ] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
 - [ ] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
@@ -116,3 +116,5 @@
 - B04: Consent waits for explicit true; expired identity, changed rooms, cancellation and denial fail closed before any write.
 
 - B05: Tool waits for consent before calling API, forwards cancellation and ingests the persisted stable ID; denial performs no write.
+
+- B06: Changing rooms cancels pending approval, unregisters the old tool and rejects stale callbacks without sending.

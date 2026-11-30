@@ -10,6 +10,7 @@ export function createApprovalController({timeoutMs=120000}={}) {
    const promise=new Promise(resolve=>{resolvePending=resolve;});abortHandler=()=>settle(id,false);signal?.addEventListener('abort',abortHandler,{once:true});timer=setTimeout(()=>settle(id,false),timeoutMs);emit();return promise;
   },
   decide:settle,
+  activate:()=>{disposed=false;},
   dispose:()=>{disposed=true;if(pending)settle(pending.id,false);listeners.clear();},
  };
 }

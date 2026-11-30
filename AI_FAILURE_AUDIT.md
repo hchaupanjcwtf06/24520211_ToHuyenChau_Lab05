@@ -114,3 +114,12 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - Responsive and accessibility: 13 focused Chrome checks passed; visual QA inspected desktop/mobile dark/light. No Lighthouse score or complete manual WCAG audit is claimed.
 - Lab04: all 654 files match the pre-implementation path/hash manifest; zero reference files tracked by Git.
 - Submission evidence: user captures screenshots and DevTools recordings; no evidence PDF generated.
+
+
+## Exercise 2 · observed implementation corrections
+
+- The initial B01 task runner stopped because the public environment template was missing; no commit was made by that failed run. Restored a blank `.env.example` without modifying the user's local `.env`, then reran validation and committed.
+- Replica-set tooling initially imported an undeclared top-level `mongodb` package. The installed driver is nested under Mongoose; switched to the supported `mongoose.mongo.MongoClient` export. Real primary-election tests then passed.
+- An intermediate GET-only API snapshot retained an unused Pusher argument; strict lint caught it before commit. Removed it until the private authorization route was introduced.
+- Stream startup cleanup now closes a cursor when initial watch initialization fails. Regression tests cover initialization failure, resume-token recovery and failed publication replay.
+- Real Google popup and hosted Pusher checks must remain pending until the user's Firebase Admin JSON and interactive sign-in are available. Mock token tests do not establish actual Google authentication.

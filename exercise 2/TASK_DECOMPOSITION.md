@@ -28,7 +28,7 @@
 - [ ] Verify unauthorized requests return 401.
 - [ ] Run lint and production build.
 - [ ] Capture screenshots.
-- [ ] Update README and AI audit.
+- [x] Update README and AI audit.
 
 ## Progress Log
 
@@ -60,7 +60,7 @@
 - [x] B09: Add stream error recovery/resume and shutdown cleanup.
 - [x] B10: Integrate startup, database, stream health and graceful shutdown.
 - [x] B11: Verify real replica-set persistence, stream routing and auth boundaries.
-- [ ] B12: Document backend setup/results and actual AI failure audit.
+- [x] B12: Document backend setup/results and actual AI failure audit.
 
 ## Exercise 2.1 — incremental tasks
 
@@ -105,3 +105,5 @@
 - B10: Health returns 503 during degraded stream; production refuses missing real service credentials.
 
 - B11: 25 concurrent authenticated posts persisted as unique documents and produced 25 insert broadcasts on a real replica set.
+
+- B12: Backend setup, credential boundaries, stream recovery limits and actual failures documented.

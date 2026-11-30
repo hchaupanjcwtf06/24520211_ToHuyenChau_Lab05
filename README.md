@@ -214,3 +214,20 @@ Browser tests start a separate real MongoDB instance on a temporary port and an 
 6. Show this exercise's task decomposition and the incremental Git history.
 
 No evidence PDF is generated. The user captures submission screenshots. Exercise 1 adds **25 commits**: its initial task plan, 12 `ex1.2` backend commits and 12 `ex1.1` frontend commits, with task updates and pushes throughout. The repository now contains 50 commits including the completed Exercise 0 history.
+
+
+## Exercise 2 — Common Room
+
+React 19 chat with two isolated private Pusher rooms, modular Firebase Google authentication, Express 5 and Mongoose 8. The server verifies Firebase ID tokens and derives sender identity from verified claims. Messages are persisted before MongoDB replica-set insert Change Streams broadcast them; POST handlers do not directly broadcast. History and live events deduplicate by MongoDB document ID.
+
+### Local services
+
+Run commands from `exercise 2`. Install dependencies with `npm.cmd install`. Copy `.env.example` to the ignored `.env` only when no local configuration exists. Fill your Pusher Channels app credentials and Firebase web configuration. Enable Google sign-in and add the development hostname to Firebase authorized domains. Place your project's Firebase Admin service-account JSON in ignored `.local-data/firebase-admin.json` and set `GOOGLE_APPLICATION_CREDENTIALS`; never commit or paste that JSON. The web Firebase project and server Firebase project must match. Pusher client key/cluster must match the server app.
+
+`npm.cmd run dev:full` starts isolated MongoDB replica set `lab05ex2` on **27019**, API **3003**, and frontend **5175**. MongoDB 8.3 is detected at the installed Windows path; override `MONGOD_BIN` when necessary. Local data stays ignored. Separate terminals may run `npm.cmd run db`, `npm.cmd run server` and `npm.cmd run dev`. A custom remote replica-set URI may be used with separate server/frontend startup. Existing services on 27017/27018 and previous exercises remain untouched.
+
+API: authenticated `GET/POST /api/rooms/:roomId/messages`, authenticated private-channel `POST /api/pusher/auth`, and public `GET /api/health`. Room IDs are `appeal` and `tactical`; POST accepts only `{text}` (1–2000 trimmed characters). Missing/invalid bearer tokens return 401. History returns the latest 100 persisted messages in chronological order. Stream failures resume from the last delivered token; transient replay is deduplicated in the UI. Expired oplog resume tokens require operator intervention/restart and history reconciliation; this is not an unlimited durable delivery queue.
+
+Backend tests use a real installed MongoDB replica set on temporary ports. Token claims and Pusher delivery are injected doubles in API/stream unit tests, explicitly distinct from live Google/hosted Pusher verification. Run `npm.cmd run check`; browser acceptance instructions/results follow below when verified.
+
+References: [Firebase Admin ID-token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [Pusher connection lifecycle](https://pusher.com/docs/channels/using_channels/connection/), [Mongoose Change Streams](https://mongoosejs.com/docs/8.x/docs/change-streams.html).

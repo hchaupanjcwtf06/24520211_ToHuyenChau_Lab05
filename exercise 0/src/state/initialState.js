@@ -1,8 +1,10 @@
+import { evidenceClips } from '../data/evidence.js';
+
 /** All stored state is a source value. Filtered lists/page slices are never stored. */
 export const initialState = Object.freeze({
   theme: 'dark',
   activeTab: 'evidence',
-  evidenceList: Object.freeze([]),
+  evidenceList: evidenceClips,
   searchQuery: '',
   filterTag: 'all',
   stage: 'all',

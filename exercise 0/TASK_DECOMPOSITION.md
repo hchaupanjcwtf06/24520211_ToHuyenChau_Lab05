@@ -58,7 +58,7 @@ zero-effect pagination and a responsive evidence dashboard.
 
 ## Exercise 0.2 — incremental commits
 
-- [ ] B01: Define approved evidence fixtures with stable document IDs.
+- [x] B01: Define approved evidence fixtures with stable document IDs.
 - [ ] B02: Add pure search/player/stage filtering selectors and tests.
 - [ ] B03: Add pure pagination selectors and boundary tests.
 - [ ] B04: Implement filter/page reducer actions and reset invariants.
@@ -104,3 +104,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A11: React Profiler callbacks show zero theme commits during sibling and parent state updates; opt-in browser console diagnostics added.
 
 - A12: Migration references, verified checks and manual DevTools evidence steps documented; actual setup failures logged in shared audit.
+
+- B01: Twelve immutable fixture records validated for unique IDs and valid player/stage fields; no factual event dates asserted.

@@ -12,7 +12,7 @@ export async function startMessageStream({Message,pusher,retryMs=500,onError=()=
     if(event?._id)resumeToken=event._id;
   }
   async function connect(){cursor=openCursor();await deliver(await cursor.tryNext());status='ready';}
-  await connect();
+  try{await connect();}catch(error){await cursor?.close().catch(()=>{});throw error;}
   const finished=(async()=>{
     while(!stopped){
       try{await deliver(await cursor.tryNext());if(!stopped)status='ready';}

@@ -13,7 +13,7 @@
 
 - [ ] Implement sendSupportMessage tool.
 - [x] Validate tool input.
-- [ ] Enforce human-in-the-loop approval.
+- [x] Enforce human-in-the-loop approval.
 - [ ] Prevent unauthorized mutations.
 - [ ] Implement llms.txt.
 - [ ] Integrate Tailwind CSS and Lucide icons.
@@ -66,7 +66,7 @@
 - [x] B01: Define strict sendSupportMessage input schema and validation.
 - [x] B02: Implement cancelable human approval state with deny-by-default decisions.
 - [x] B03: Build an accessible approval dialog with exact room/message preview.
-- [ ] B04: Implement client.requestUserInteraction consent before any mutation request.
+- [x] B04: Implement client.requestUserInteraction consent before any mutation request.
 - [ ] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
 - [ ] B06: Register mutation tool with session/room lifecycle and stale-call guards.
 - [ ] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
@@ -112,3 +112,5 @@
 - B02: Matching decisions, concurrency denial, cancellation, disposal, timeout and strict boolean approval passed.
 
 - B03: Dialog previews escaped exact content/room, focuses rejection by default and ignores synthetic approval clicks.
+
+- B04: Consent waits for explicit true; expired identity, changed rooms, cancellation and denial fail closed before any write.

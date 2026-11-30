@@ -1,0 +1,84 @@
+# Exercise 3 - Agentic WebMCP
+
+## Exercise 3.1
+
+- [ ] Reuse Exercise 2 realtime architecture.
+- [ ] Prepare evidence demonstration dataset.
+- [ ] Implement searchEvidenceClips tool.
+- [ ] Register WebMCP read-only tool.
+- [ ] Implement browser feature detection.
+- [ ] Implement lifecycle cleanup.
+
+## Exercise 3.2
+
+- [ ] Implement sendSupportMessage tool.
+- [ ] Validate tool input.
+- [ ] Enforce human-in-the-loop approval.
+- [ ] Prevent unauthorized mutations.
+- [ ] Implement llms.txt.
+- [ ] Integrate Tailwind CSS and Lucide icons.
+
+## Sprint 3
+
+- [ ] Integrate Firebase and realtime chat.
+- [ ] Verify Change Stream recovery.
+- [ ] Verify read-only tool execution.
+- [ ] Verify rejected agent action.
+- [ ] Verify approved agent action.
+- [ ] Verify one WebSocket across 10 messages.
+- [ ] Verify accessibility.
+- [ ] Run tests, lint and build.
+- [ ] Capture screenshots.
+- [ ] Update README and AI audit.
+
+## Progress Log
+
+- Created task decomposition before implementation.
+
+## Execution rules
+
+- Scope: PDF Exercise 3.1, 3.2 and Sprint 3; preserve Exercise 0/1/2 and read-only untracked Lab04.
+- Update the detailed task and relevant overview item in the same commit immediately after verification; push every completed task.
+- At least 12 meaningful commits for each subexercise, plus this planning commit.
+- Reuse approved synthetic evidence and existing local service configuration; never invent credentials or real telemetry claims.
+- Use an isolated Exercise 3 database/ports; keep a single root README and AI_FAILURE_AUDIT.
+- Browser API compatibility: PDF uses navigator.modelContext/unregisterTool; current WebMCP uses document.modelContext and registration AbortSignal. Support feature detection and lifecycle cleanup for both, document the difference.
+- Every agent mutation awaits client.requestUserInteraction and an explicit human decision on the exact room/message. No model-supplied approval flag can bypass the gate.
+- User captures submission screenshots; no evidence PDF. Distinguish native WebMCP verification from an injected test registry.
+
+## Exercise 3.1 incremental tasks
+
+- [ ] A01: Reuse the verified Exercise 2 application in an isolated Exercise 3 package.
+- [ ] A02: Define immutable evidence fixtures with stable IDs and provenance.
+- [ ] A03: Implement validated, deterministic read-only evidence search.
+- [ ] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
+- [ ] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
+- [ ] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
+- [ ] A07: Integrate stable React registration lifecycle and session-scoped tools.
+- [ ] A08: Add an accessible human evidence-search interface using the same query logic.
+- [ ] A09: Expose live tool availability and helpful unsupported-browser state.
+- [ ] A10: Verify search purity, limits, hostile inputs and registration failures.
+- [ ] A11: Verify browser search execution, cleanup and native capability honestly.
+- [ ] A12: Document read-only contracts, compatibility and observed corrections.
+
+## Exercise 3.2 incremental tasks
+
+- [ ] B01: Define strict sendSupportMessage input schema and validation.
+- [ ] B02: Implement cancelable human approval state with deny-by-default decisions.
+- [ ] B03: Build an accessible approval dialog with exact room/message preview.
+- [ ] B04: Implement client.requestUserInteraction consent before any mutation request.
+- [ ] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
+- [ ] B06: Register mutation tool with session/room lifecycle and stale-call guards.
+- [ ] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
+- [ ] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
+- [ ] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
+- [ ] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
+- [ ] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
+- [ ] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
+
+## Evidence boundaries
+
+- [ ] Real configured Firebase/Pusher connectivity verified for Exercise 3.
+- [ ] Actual Google login and hosted two-tab chat verified in Exercise 3 (user or observed result).
+- [ ] Native WebMCP capability checked; native execution claimed only if browser supports it.
+- [ ] Submission screenshot capture delegated to user, with no generated evidence PDF.

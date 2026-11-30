@@ -25,9 +25,9 @@
 - [x] Verify read-only tool execution.
 - [x] Verify rejected agent action.
 - [x] Verify approved agent action.
-- [ ] Verify one WebSocket across 10 messages.
-- [ ] Verify accessibility.
-- [ ] Run tests, lint and build.
+- [x] Verify one WebSocket across 10 messages.
+- [x] Verify accessibility.
+- [x] Run tests, lint and build.
 - [ ] Capture screenshots.
 - [x] Update README and AI audit.
 
@@ -73,13 +73,13 @@
 - [x] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
 - [x] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
 - [x] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
-- [ ] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
+- [x] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
 - [ ] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
 
 ## Evidence boundaries
 
-- [ ] Real configured Firebase/Pusher connectivity verified for Exercise 3.
-- [ ] Actual Google login and hosted two-tab chat verified in Exercise 3 (user or observed result).
+- [x] Real configured Firebase/Pusher connectivity verified: Google accepted Admin credentials, Google provider enabled, two hosted private SDK connections received the same event.
+- [x] Actual Google login and hosted two-tab chat verified: user confirmed “dùng tốt nhé” at the Exercise 3 URL on 2026-11-30.
 - [x] Native WebMCP capability checked: Chrome 158 current document API; native getTools/executeTool and logout cleanup passed with experimental web platform features enabled.
 - [ ] Submission screenshot capture delegated to user, with no generated evidence PDF.
 
@@ -128,3 +128,7 @@
 - B10: Approved tool integration persisted one verified-identity document, recovered from first-publication failure and broadcast the same stable ID; denied attempt created no document.
 
 - A02: Catalog retains stable immutable records and now includes the existing approved Exercise 1 FPS/recoil/sync values by map; no real telemetry claim.
+
+- Live service evidence: scripts/check-services.js passed against the user-configured Google/Pusher projects; actual Exercise 3 Google/two-tab check confirmed by user, distinct from isolated test identities.
+
+- B11: Final unit/integration, production build and Chrome suite passed, including native WebMCP approval/denial, 25-message socket stability, mobile/keyboard accessibility and Lighthouse accessibility gate.

@@ -109,9 +109,9 @@ To reproduce the stress demonstration against the running development API (this 
 npm.cmd run stress -- 100
 ```
 
-Frontend integration and final browser verification are recorded in the Exercise 1.1 section when complete.
+Frontend integration and final browser verification are recorded in the Exercise 1.1 section below.
 
-## Verification results
+## Exercise 0 · Verification results
 
 Verified on the provided Windows environment with installed Google Chrome:
 
@@ -150,6 +150,67 @@ Capture the submission evidence in your own browser:
 
 User DevTools recordings and submission screenshots are delegated to the user, as requested. Their capture is not falsely reported as an automated result.
 
-## Git history
+## Exercise 0 · Git history
 
 The history contains an initial planning commit, 12 incremental Exercise 0.1 commits (`ex0.1`), and 12 incremental Exercise 0.2 commits (`ex0.2`). Every implementation task updates its task decomposition before commit and is pushed to the shared GitHub repository. Review the actual history with `git log --oneline`; neither the ignored Lab04 reference nor dependencies/build outputs are published.
+
+## Exercise 1.1 · 60fps Reels and Sprint 2
+
+The frontend extends Exercise 0's pure reducer and split state/dispatch design in a separate application. It fetches the real Express API, uses document `_id` keys, cancels owned requests on unmount, and derives the current-reel panel during rendering.
+
+Fast local start (Node.js 24 and an installed MongoDB executable):
+
+```powershell
+cd "exercise 1"
+npm.cmd ci
+npm.cmd run dev:full
+```
+
+Open **http://127.0.0.1:5174/**. The launcher reuses an available configured database or starts the isolated local MongoDB on 27018, seeds only missing records, starts the API on 3002, and starts Vite with an API proxy. Ctrl+C stops processes it owns. An explicit custom `MONGODB_URI` that is unavailable produces a startup error rather than silently switching databases. `.env` is optional; use `.env.example` for local overrides.
+
+For separate terminals, use the backend commands above and `npm.cmd run dev` for the frontend. The production build is created by `npm.cmd run build`; it still needs a running API and an `/api` reverse proxy when hosted outside Vite.
+
+| Requirement | Implementation and verification |
+| --- | --- |
+| Vertical viewport reels | `100dvh`-based available viewport height, native `scroll-snap-type: y mandatory`, full-size `object-fit: cover` videos |
+| Autoplay lifecycle | IntersectionObserver threshold 0.75; below-threshold/offscreen/tab-hidden video pauses; active document is updated by a stable callback |
+| Guarded playback | Rejected `play()` promises produce manual-play feedback; late resolutions are paused when the reel is no longer visible; observer/listener cleanup verified |
+| Human controls | Native play/pause, mute/unmute, global autoplay and ticker pause buttons; visible keyboard focus and minimum 44×44px targets |
+| Native marquee | `translate3d` keyframes, a user pause control and `prefers-reduced-motion` static fallback; no legacy ticker/MUI dependency |
+| Real API integration | AbortController cleanup; loading/error/empty/retry states; server-returned endorsement counts; pending click deduplication and visible mutation errors |
+| Race-safe counters | Database `$inc`; 100 simultaneous HTTP requests returned all expected successive values and the exact persisted final count |
+
+### Media provenance
+
+The user approved generated demo videos. `public/media/` contains three short H.264/AAC MP4 files (540×960, 6 seconds). The checked generation script decodes every file, verifies **60fps and 360 actual video frames**, and writes `manifest.json`. These are procedural motion/target demonstrations with a quiet synthetic tone, not PUBG tournament or handcam recordings. Player/map associations and recoil/sync metadata are illustrative fixtures; no real ban history or telemetry evidence is asserted. The tone contains no speech.
+
+To regenerate and reverify the assets, run `npm.cmd run media:generate`. The script uses the platform FFmpeg binary distributed by the installed npm package; no API key or external footage is required.
+
+### Exercise 1 verification
+
+| Check | Result |
+| --- | --- |
+| Strict lint and production build | Passed |
+| Unit/integration suite | 40 passed across 18 files; real MongoDB startup, schema/API/seed/concurrency included |
+| Chrome full-stack acceptance | 7 passed: visible/offscreen and rapid-scroll playback, persistent endorsements/error recovery, load retry, 1440/390/320px layout and axe checks, keyboard/reduced motion |
+| One-command startup smoke | Persistent local MongoDB, seed, API health, Vite and proxy all passed; owned processes closed |
+| Visual QA | Desktop, 390px and 320px captures inspected; no clipped controls or horizontal overflow |
+| Protected work | Exercise 0 has no diff from its completed commit; all 654 Lab04 path/hash pairs unchanged; no Lab04 file tracked |
+
+```powershell
+npm.cmd run check
+npm.cmd run test:browser
+```
+
+Browser tests start a separate real MongoDB instance on a temporary port and an isolated seeded database; their endorsement requests do not reset or change your development collection. Tests require installed Google Chrome and MongoDB (`MONGOD_BIN` if the default local executable path differs). Passing axe checks is not a claim of a complete manual WCAG audit or a measured Lighthouse score.
+
+### Exercise 1 submission screenshots · user capture
+
+1. Open the reels page and show the generated 60fps clip plus the playback and endorsement controls.
+2. Scroll rapidly through the three reels. In DevTools, show that only the visible video's `paused` property is false; others are true.
+3. Show mobile layout, keyboard focus and the reduced-motion static ticker.
+4. Show the GET response and a PATCH response with the incremented numeric counter.
+5. Run `npm.cmd run stress -- 100` against the development API and capture `before`, `after` and `expected` (this intentionally increases that counter).
+6. Show this exercise's task decomposition and the incremental Git history.
+
+No evidence PDF is generated. The user captures submission screenshots. Exercise 1 adds **25 commits**: its initial task plan, 12 `ex1.2` backend commits and 12 `ex1.1` frontend commits, with task updates and pushes throughout. The repository now contains 50 commits including the completed Exercise 0 history.

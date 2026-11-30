@@ -9,28 +9,28 @@
 
 ## Exercise 1.1
 
-- [ ] Initialize React frontend.
-- [ ] Prepare sample 60fps videos.
-- [ ] Implement ReelCard and IntersectionObserver.
-- [ ] Implement scroll-snap and CSS marquee.
-- [ ] Implement accessible playback controls.
+- [x] Initialize React frontend.
+- [x] Prepare sample 60fps videos.
+- [x] Implement ReelCard and IntersectionObserver.
+- [x] Implement scroll-snap and CSS marquee.
+- [x] Implement accessible playback controls.
 
 ## Exercise 1.2
 
-- [ ] Initialize Express 5 backend.
-- [ ] Configure MongoDB connection.
-- [ ] Implement EvidenceReel schema.
-- [ ] Implement GET and PATCH endpoints.
-- [ ] Seed demonstration data.
+- [x] Initialize Express 5 backend.
+- [x] Configure MongoDB connection.
+- [x] Implement EvidenceReel schema.
+- [x] Implement GET and PATCH endpoints.
+- [x] Seed demonstration data.
 
 ## Sprint 2
 
-- [ ] Integrate frontend and backend.
-- [ ] Verify offscreen video auto-pause.
-- [ ] Test concurrent endorsement requests.
-- [ ] Run lint and production build.
-- [ ] Capture verification screenshots.
-- [ ] Update shared README and AI audit.
+- [x] Integrate frontend and backend.
+- [x] Verify offscreen video auto-pause.
+- [x] Test concurrent endorsement requests.
+- [x] Run lint and production build.
+- [x] Inspect QA captures; delegate submission screenshots to user (no evidence PDF).
+- [x] Update shared README and AI audit.
 
 ## Progress Log
 
@@ -75,18 +75,29 @@
 - [x] A09: Add native CSS telemetry marquee and reduced-motion support.
 - [x] A10: Integrate live backend endorsements with pending/error states.
 - [x] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
-- [ ] A12: Finalize shared docs, task checklist and submission screenshot instructions.
+- [x] A12: Finalize shared docs, task checklist and submission screenshot instructions.
 
 ## Final acceptance
 
-- [ ] More than 10 implementation commits for each 1.1 and 1.2, all pushed.
-- [ ] React 19 frontend and Express 5 / Mongoose 8 backend operate together.
-- [ ] Real video files verified at 60fps; no claim of real PUBG footage for generated demos.
-- [ ] Offscreen videos pause; observer and fetch cleanup verified.
-- [ ] Real MongoDB stress test proves no lost endorsement updates.
-- [ ] Strict lint, tests and production build pass.
-- [ ] Lab04 unchanged/untracked and Exercise 0 preserved.
-- [ ] Shared README/audit updated; screenshot capture delegated to user.
+- [x] More than 10 implementation commits for each 1.1 and 1.2, all pushed.
+- [x] React 19 frontend and Express 5 / Mongoose 8 backend operate together.
+- [x] Real video files verified at 60fps; no claim of real PUBG footage for generated demos.
+- [x] Offscreen videos pause; observer and fetch cleanup verified.
+- [x] Real MongoDB stress test proves no lost endorsement updates.
+- [x] Strict lint, tests and production build pass.
+- [x] Lab04 unchanged/untracked and Exercise 0 preserved.
+- [x] Shared README/audit updated; screenshot capture delegated to user.
+
+## Final verification record
+
+- 40 unit/integration tests across 18 files, strict lint and production build passed.
+- 7 Chrome full-stack checks passed, including real video progression, offscreen pause, rapid scroll, actual database endorsements, load retry, responsive accessibility, keyboard and reduced motion.
+- Three generated MP4 files: 60fps, 360 decoded frames each. Illustrative telemetry provenance is documented in the shared README.
+- Real MongoDB: 100 simultaneous successful PATCH requests produced every successive counter value and the exact final persisted total.
+- Persistent local-stack smoke passed for MongoDB, non-destructive seed, API, Vite and proxy; owned processes were closed.
+- Desktop/390px/320px QA captures inspected. Submission screenshots delegated to user.
+- Protected boundary: 654 original/current Lab04 files, zero path/hash differences, no tracked Lab04 paths; no Exercise 0 changes.
+- Git sequence: initial plan + B01–B12 + A01–A12, committed and pushed incrementally.
 
 - B01: Required stack imports verified; strict lint and initial production build pass.
 
@@ -133,3 +144,5 @@
 - A10: Pending click deduplication and server-returned count passed UI testing; request cleanup and error feedback implemented.
 
 - A11: Seven Chrome checks passed against real MongoDB/API, visual QA inspected, and persistent local-stack startup smoke passed. Full unit suite and build verified.
+
+- A12: Shared docs and audit finalized: 40 tests, seven real-stack Chrome checks, startup smoke, 60fps media verification and unchanged protected work; submission captures assigned to user.

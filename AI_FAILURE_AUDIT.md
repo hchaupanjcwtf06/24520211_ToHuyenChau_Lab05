@@ -1,5 +1,15 @@
 # AI failure audit · Lab05
 
+## Exercise 1 final verification
+
+- 40 unit/integration tests, strict lint and production build passed; real local MongoDB verifies startup, seed preservation and 100 simultaneous atomic increments.
+- Seven Chrome full-stack checks passed, including rapid-scroll offscreen pause, mutation/error feedback, failed-load retry, keyboard, responsive axe checks and reduced-motion behavior.
+- Browser tests use an isolated real database; a separate smoke test verified the persistent local development launcher.
+- Three approved synthetic demo MP4s were fully decoded and verified at 60fps / 360 frames each. Synthetic telemetry and player associations are documented rather than represented as real evidence.
+- Visual QA inspected desktop/mobile captures. No Lighthouse score or actual device frame-delivery benchmark is invented.
+- All 654 Lab04 path/hash pairs are unchanged, no Lab04 files are tracked, and completed Exercise 0 has no changes.
+- Screenshots for submission are assigned to the user; no evidence PDF was generated.
+
 ## Exercise 1 · Preserve the original startup exception
 
 - Context: add a one-command launcher for MongoDB, seed, API and Vite.

@@ -347,4 +347,8 @@ Capture submission evidence yourself as requested:
 4. Show /llms.txt, the mobile approval dialog, keyboard focus and the passing Lighthouse Accessibility category.
 5. Show the incremental task decomposition/Git log and explain Change Stream recovery/verified sender identity. Hide local credentials.
 
-No evidence PDF is generated. Submission screenshot items are marked as delegated to the user, not as agent-produced captures. Exercise 3 contributes **26 commits**: the initial plan, 13 Exercise 3.1 commits (including approved telemetry reuse) and 12 Exercise 3.2 commits. Each completed task was updated and pushed at its own step. The repository now contains 102 commits.
+No evidence PDF is generated. Submission screenshot items are marked as delegated to the user, not as agent-produced captures. Exercise 3 contributes **26 commits**: the initial plan, 13 Exercise 3.1 commits (including approved telemetry reuse) and 12 Exercise 3.2 commits. Each completed task was updated and pushed at its own step. At the end of Exercise 3, the repository contained 102 commits.
+
+### Exercise 1 desktop portrait follow-up
+
+Desktop reels now bind their width to the viewport-based frame height at **9:16**, so shorter laptop screens keep a phone-shaped video instead of a wide card. Frame height is clamped to 570–854px for usable controls; very short desktop windows can scroll the page. Mobile remains full-width with available viewport height below the header. Snap/cover and visible-only playback remain intact. Six desktop/mobile viewport checks, minimum control sizes, axe, lint and production build passed after the adjustment.

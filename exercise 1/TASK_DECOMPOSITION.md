@@ -149,6 +149,8 @@
 
 ## Follow-up: desktop portrait frame
 
-- [ ] P01: Bind the desktop feed width to its viewport-based height at 9:16; retain mobile full-viewport layout, snap and cover playback; verify desktop/mobile geometry and controls.
+- [x] P01: Bind the desktop feed width to its viewport-based height at 9:16; retain mobile full-viewport layout, snap and cover playback; verify desktop/mobile geometry and controls.
 
 - P01 plan: user reported the desktop reel appeared square. The previous grid width and feed height were independent; adjust the desktop frame proportions without replacing the approved videos.
+
+- P01 result: desktop outer feed ratio verified at 9:16 at 1440×900, 1366×768, 1280×720 and 1024×768. Mobile 390×844/320×760 retains full available viewport height. All six checks passed cover/snap, actual visible-only playback, no horizontal overflow, minimum 44px controls and axe; lint/build passed. QA captures inspected; no submission PDF generated.

@@ -167,3 +167,9 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - React StrictMode replay, room change, logout/unmount, delayed registration and partial failure have lifecycle tests. Approval data is frozen; untrusted fields cannot provide consent or sender identity.
 - Evidence/metrics reuse previously approved demonstration values only. No real telemetry or tournament findings are invented.
 - All 654 Lab04 files match the baseline; Exercise 0/1/2 are unchanged. Private local configuration is ignored. The user captures submission screenshots; no evidence PDF was created.
+
+## Exercise 1 follow-up · desktop frame proportions
+
+- User observed that the desktop reel looked square. The original grid independently chose up to 480px width while the frame height followed the viewport, so the 9:16 media source did not guarantee a 9:16 outer frame. Existing checks covered snap/cover but omitted aspect ratio.
+- Correction: derive desktop grid width from the same frame-height variable at 9:16; preserve the mobile viewport layout. Six viewport checks now confirm geometry, actual playback during scrolling, control sizes and axe; lint/build passed. Desktop/mobile QA captures were inspected.
+- The temporary axe harness initially used `browser.newPage()`, which prevents axe from opening its analysis page. Changed the harness to an explicit `browser.newContext()` and `context.newPage()`; all six accessibility checks passed afterward. No axe rule was disabled.

@@ -8,6 +8,10 @@ export function createApp({Message,verifyToken,health=()=>({status:'ready'})}){
   app.use('/api',requireIdentity(verifyToken));
   app.param('roomId',(req,res,next,id)=>validRoom(id)?next():res.status(404).json({error:'Room not found.'}));
   app.get('/api/rooms/:roomId/messages',async(req,res)=>{const documents=await Message.find({roomId:req.params.roomId}).sort({createdAt:-1,_id:-1}).limit(100).lean();res.json(documents.reverse().map(messageDTO));});
+  app.post('/api/rooms/:roomId/messages',async(req,res)=>{
+    if(typeof req.body?.text!=='string'||!req.body.text.trim()||req.body.text.trim().length>2000||Object.keys(req.body).some(key=>key!=='text'))return res.status(400).json({error:'Send only text, between 1 and 2000 characters.'});
+    const {uid,name,role}=req.identity;const doc=await Message.create({roomId:req.params.roomId,senderUid:uid,senderName:name,role,text:req.body.text.trim()});res.status(201).json(messageDTO(doc));
+  });
   app.use((_req,res)=>res.status(404).json({error:'Not found.'}));
   app.use((error,_req,res,_next)=>res.status(error.status===400?400:error.status===413?413:500).json({error:error.status===400?'Invalid JSON.':error.status===413?'Request too large.':'Request failed.'}));
   return app;

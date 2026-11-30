@@ -1,0 +1,12 @@
+import { beforeAll,afterAll,expect,it } from 'vitest';
+import mongoose from 'mongoose';
+import request from 'supertest';
+import { replicaSet } from './helpers/mongo.js';
+import { messageModel } from '../server/message.js';
+import { createApp } from '../server/app.js';
+let rs,connection,Message,app;
+beforeAll(async()=>{rs=await replicaSet();connection=await mongoose.createConnection(rs.getUri()).asPromise();Message=messageModel(connection);await Message.init();app=createApp({Message,verifyToken:async token=>{if(token!=='good')throw new Error('Invalid');return {uid:'real-uid',name:'Chau'};},pusher:{authorizeChannel:(socket,channel)=>({auth:`${socket}:${channel}`})}});});
+afterAll(async()=>{await connection?.close();await rs?.stop();});
+it('requires authentication for history and writes',async()=>{expect((await request(app).get('/api/rooms/appeal/messages')).status).toBe(401);expect((await request(app).post('/api/rooms/appeal/messages').send({text:'x'})).status).toBe(401);expect(await Message.countDocuments()).toBe(0);});
+it('persists trusted identity and isolates ordered room history',async()=>{const response=await request(app).post('/api/rooms/appeal/messages').auth('good',{type:'bearer'}).send({text:'first'});expect(response.status).toBe(201);expect(response.body).toMatchObject({senderUid:'real-uid',senderName:'Chau',role:'member',text:'first'});expect(response.body._id).toMatch(/^[a-f0-9]{24}$/);expect((await request(app).get('/api/rooms/appeal/messages').auth('good',{type:'bearer'})).body).toHaveLength(1);expect((await request(app).get('/api/rooms/tactical/messages').auth('good',{type:'bearer'})).body).toEqual([]);});
+it('rejects unknown rooms, forged identity and invalid message bodies',async()=>{expect((await request(app).get('/api/rooms/no/messages').auth('good',{type:'bearer'})).status).toBe(404);for(const body of [{text:''},{text:'a'.repeat(2001)},{text:'hi',senderUid:'forged'},{text:4}])expect((await request(app).post('/api/rooms/appeal/messages').auth('good',{type:'bearer'}).send(body)).status).toBe(400);});

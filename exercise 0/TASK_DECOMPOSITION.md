@@ -61,7 +61,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] B01: Define approved evidence fixtures with stable document IDs.
 - [x] B02: Add pure search/player/stage filtering selectors and tests.
 - [x] B03: Add pure pagination selectors and boundary tests.
-- [ ] B04: Implement filter/page reducer actions and reset invariants.
+- [x] B04: Implement filter/page reducer actions and reset invariants.
 - [ ] B05: Add accessible evidence filter controls.
 - [ ] B06: Implement semantic EvidenceCard with stable IDs.
 - [ ] B07: Implement EvidenceGrid with render-derived state.
@@ -110,3 +110,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - B02: Combined filters, Vietnamese accent normalization, empty queries and source immutability tests passed.
 
 - B03: Slice bounds, partial pages, empty collections and invalid numeric input tests passed.
+
+- B04: Filter/page reducer tests passed for reset invariants, invalid payloads and immutable replay.

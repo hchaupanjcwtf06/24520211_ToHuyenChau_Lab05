@@ -51,7 +51,7 @@
 
 - [x] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
 - [x] B02: Validate environment configuration and document example variables.
-- [ ] B03: Implement EvidenceReel schema with numeric counters and timestamps.
+- [x] B03: Implement EvidenceReel schema with numeric counters and timestamps.
 - [ ] B04: Implement GET reels collection and detail routes.
 - [ ] B05: Implement atomic PATCH endorsement and API error handling.
 - [ ] B06: Add MongoDB connection/startup/shutdown lifecycle.
@@ -91,3 +91,5 @@
 - B01: Required stack imports verified; strict lint and initial production build pass.
 
 - B02: Configuration tests passed; local database uses isolated port 27018 and no credentials are invented.
+
+- B03: Schema tests passed for required fields, local media paths, numeric defaults, min validation, timestamps and indexes.

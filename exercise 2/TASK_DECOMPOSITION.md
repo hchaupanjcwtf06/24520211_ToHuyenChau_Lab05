@@ -2,7 +2,7 @@
 
 ## Exercise 2.1
 
-- [ ] Initialize React frontend.
+- [x] Initialize React frontend.
 - [ ] Configure Pusher Channels.
 - [ ] Configure Firebase modular authentication.
 - [ ] Implement pure chat reducer.
@@ -64,7 +64,7 @@
 
 ## Exercise 2.1 — incremental tasks
 
-- [ ] A01: Initialize React 19 client and validated public configuration.
+- [x] A01: Initialize React 19 client and validated public configuration.
 - [ ] A02: Implement pure room/message reducer and split state/dispatch contexts.
 - [ ] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
 - [ ] A04: Implement authenticated abortable HTTP client and snapshot hydration.
@@ -107,3 +107,5 @@
 - B11: 25 concurrent authenticated posts persisted as unique documents and produced 25 insert broadcasts on a real replica set.
 
 - B12: Backend setup, credential boundaries, stream recovery limits and actual failures documented.
+
+- A01: Public configuration reports missing fields without invented service keys.

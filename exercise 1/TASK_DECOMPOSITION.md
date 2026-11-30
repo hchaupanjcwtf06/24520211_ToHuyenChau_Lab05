@@ -55,7 +55,7 @@
 - [x] B04: Implement GET reels collection and detail routes.
 - [x] B05: Implement atomic PATCH endorsement and API error handling.
 - [x] B06: Add MongoDB connection/startup/shutdown lifecycle.
-- [ ] B07: Add non-destructive seed command and deterministic fixture records.
+- [x] B07: Add non-destructive seed command and deterministic fixture records.
 - [ ] B08: Add isolated local MongoDB development launcher.
 - [ ] B09: Test schema validation and GET routes against real MongoDB.
 - [ ] B10: Stress-test simultaneous endorsement requests against real MongoDB.
@@ -99,3 +99,5 @@
 - B05: Atomic operator/options and overposting protection verified; no read-modify-save path exists.
 
 - B06: Real local MongoDB lifecycle test passed: connect before listening, health readiness, idempotent shutdown and disconnect.
+
+- B07: Seed contract tests passed: only setOnInsert upserts of approved fixtures; existing endorsements preserved.

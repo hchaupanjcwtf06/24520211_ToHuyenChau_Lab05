@@ -51,7 +51,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] A06: Implement reducer-backed AppProvider.
 - [x] A07: Add guarded context hooks and provider tests.
 - [x] A08: Add dispatch-only accessible ThemeToggle.
-- [ ] A09: Synchronize document theme in a cleanup-safe effect.
+- [x] A09: Synchronize document theme in a cleanup-safe effect.
 - [ ] A10: Add accessible tab navigation and exercise workspace shell.
 - [ ] A11: Add Profiler regression coverage for dispatch isolation.
 - [ ] A12: Document the Lab04 → Lab05 migration and Exercise 0.1 checks.
@@ -96,3 +96,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A07: Provider-boundary errors and dispatch identity checks passed.
 
 - A08: Native button naming and two-way theme dispatch integration passed.
+
+- A09: StrictMode replay, DOM updates and unmount restoration passed.

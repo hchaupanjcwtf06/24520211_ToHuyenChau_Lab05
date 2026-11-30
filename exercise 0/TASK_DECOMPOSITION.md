@@ -43,7 +43,7 @@ zero-effect pagination and a responsive evidence dashboard.
 
 ## Exercise 0.1 — incremental commits
 
-- [ ] A01: Initialize React 19 + Vite, lint and build commands.
+- [x] A01: Initialize React 19 + Vite, lint and build commands.
 - [ ] A02: Define immutable initial state and action contracts.
 - [ ] A03: Implement pure theme and tab reducer transitions.
 - [ ] A04: Verify reducer determinism, immutability and invalid input behavior.
@@ -80,3 +80,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - [ ] Shared README and AI audit reflect actual results and limitations.
 - [ ] All work committed and pushed to the specified GitHub repository.
 - [ ] Screenshot evidence delegated to the user (no evidence PDF).
+
+- A01: Strict lint, entry-point test and production build passed; Lab04 excluded from tool discovery.

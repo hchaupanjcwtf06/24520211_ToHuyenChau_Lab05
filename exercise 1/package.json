@@ -2,9 +2,9 @@
   "name": "lab05-exercise-1", "version": "1.0.0", "private": true, "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5174",
-    "dev:full": "node scripts/dev.js",
+    "dev:full": "node --env-file-if-exists=.env scripts/dev.js",
     "server": "node --env-file-if-exists=.env server/index.js",
-    "db": "node scripts/local-mongo.js",
+    "db": "node --env-file-if-exists=.env scripts/local-mongo.js",
     "seed": "node --env-file-if-exists=.env server/seed.js",
     "stress": "node scripts/stress-endorse.js",
     "media:generate": "node scripts/generate-media.js",

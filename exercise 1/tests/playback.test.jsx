@@ -33,4 +33,23 @@ describe('IntersectionObserver playback lifecycle', () => {
     expect(pause.mock.calls.length).toBeGreaterThan(pauses);
     unmount(); expect(disconnect).toHaveBeenCalledTimes(1);
   });
+  it('catches autoplay rejection and offers manual playback feedback', async () => {
+    let callback; let target;
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(cb) { callback = cb; }
+      observe(node) { target = node; }
+      disconnect() {}
+    });
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new DOMException('Blocked', 'NotAllowedError'));
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    const onVisible = vi.fn();
+    function Harness() {
+      const videoRef = useRef(null); const containerRef = useRef(null);
+      const { playbackError } = useReelPlayback({ videoRef, containerRef, onVisible, autoplay: true });
+      return <article ref={containerRef}><video ref={videoRef} /><p>{playbackError}</p></article>;
+    }
+    const { container } = render(<Harness />);
+    await act(async () => callback([{ target, isIntersecting: true, intersectionRatio: 1 }]));
+    expect(container.textContent).toContain('Nhấn Phát');
+  });
 });

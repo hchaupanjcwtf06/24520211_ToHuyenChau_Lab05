@@ -74,7 +74,7 @@
 - [x] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
 - [x] A09: Add native CSS telemetry marquee and reduced-motion support.
 - [x] A10: Integrate live backend endorsements with pending/error states.
-- [ ] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
+- [x] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
 - [ ] A12: Finalize shared docs, task checklist and submission screenshot instructions.
 
 ## Final acceptance
@@ -131,3 +131,5 @@
 - A09: Native keyframe ticker and user pause implemented; reduced-motion CSS disables animation; build passed.
 
 - A10: Pending click deduplication and server-returned count passed UI testing; request cleanup and error feedback implemented.
+
+- A11: Seven Chrome checks passed against real MongoDB/API, visual QA inspected, and persistent local-stack startup smoke passed. Full unit suite and build verified.

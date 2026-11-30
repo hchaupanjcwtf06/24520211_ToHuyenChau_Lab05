@@ -1,5 +1,12 @@
 # AI failure audit · Lab05
 
+## Exercise 1 · Preserve the original startup exception
+
+- Context: add a one-command launcher for MongoDB, seed, API and Vite.
+- Observed: ESLint 10 `preserve-caught-error` rejected two replacement startup errors thrown inside a catch block without their original cause.
+- Correction: attach `{ cause: error }` to those errors while keeping user-facing startup output free of connection details.
+- Verification: strict lint passed; the launcher passed a real local MongoDB/API/seed/Vite/proxy smoke test. Seven Chrome acceptance checks passed against another isolated real MongoDB instance.
+
 ## Exercise 1 · Mongoose upsert mutates update input
 
 - Context: seed approved immutable reel fixtures using `$setOnInsert` without overwriting counters.

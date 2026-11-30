@@ -146,3 +146,9 @@
 - A11: Seven Chrome checks passed against real MongoDB/API, visual QA inspected, and persistent local-stack startup smoke passed. Full unit suite and build verified.
 
 - A12: Shared docs and audit finalized: 40 tests, seven real-stack Chrome checks, startup smoke, 60fps media verification and unchanged protected work; submission captures assigned to user.
+
+## Follow-up: desktop portrait frame
+
+- [ ] P01: Bind the desktop feed width to its viewport-based height at 9:16; retain mobile full-viewport layout, snap and cover playback; verify desktop/mobile geometry and controls.
+
+- P01 plan: user reported the desktop reel appeared square. The previous grid width and feed height were independent; adjust the desktop frame proportions without replacing the approved videos.

@@ -21,10 +21,10 @@
 ## Sprint 3
 
 - [x] Integrate Firebase and realtime chat.
-- [ ] Verify Change Stream recovery.
+- [x] Verify Change Stream recovery.
 - [x] Verify read-only tool execution.
 - [x] Verify rejected agent action.
-- [ ] Verify approved agent action.
+- [x] Verify approved agent action.
 - [ ] Verify one WebSocket across 10 messages.
 - [ ] Verify accessibility.
 - [ ] Run tests, lint and build.
@@ -72,7 +72,7 @@
 - [x] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
 - [x] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
 - [x] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
-- [ ] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
+- [x] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
 - [ ] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
 - [ ] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
 
@@ -124,3 +124,5 @@
 - B08: llms.txt schema/endpoint/budget tests passed; public directory distinguishes tool limits, bearer auth and approval rules.
 
 - B09: Native Chrome denial, forged fields, wrong room, abort and synthetic approval produced zero POSTs; unit tests verify write quotas, fail-closed interaction and StrictMode lifecycle.
+
+- B10: Approved tool integration persisted one verified-identity document, recovered from first-publication failure and broadcast the same stable ID; denied attempt created no document.

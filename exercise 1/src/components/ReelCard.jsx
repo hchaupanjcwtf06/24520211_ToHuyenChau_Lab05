@@ -7,6 +7,8 @@ import { MediaControls } from './MediaControls.jsx';
 
 import { TelemetryTicker } from './TelemetryTicker.jsx';
 
+import { EndorseButton } from './EndorseButton.jsx';
+
 export function ReelCard({ clip, index, total }) {
   const titleId = useId();
   const videoRef = useRef(null);
@@ -27,6 +29,7 @@ export function ReelCard({ clip, index, total }) {
       <div className="reel-caption"><p className="reel-player"><span className="player-avatar">{clip.player[0]}</span>{clip.player}<span className="map-tag">{clip.map}</span></p><h2 id={titleId}>{clip.title}</h2><p className="reel-tagline">#JusticeForHimassTanVuu</p></div>
       <MediaControls playing={playing} muted={muted} onPlayback={togglePlayback} onMute={() => setMuted(value => !value)} />
       <TelemetryTicker clip={clip} />
+      <EndorseButton clip={clip} />
     </article>
   );
 }

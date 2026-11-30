@@ -29,7 +29,7 @@
 - [ ] Verify accessibility.
 - [ ] Run tests, lint and build.
 - [ ] Capture screenshots.
-- [ ] Update README and AI audit.
+- [x] Update README and AI audit.
 
 ## Progress Log
 
@@ -59,7 +59,7 @@
 - [x] A09: Expose live tool availability and helpful unsupported-browser state.
 - [x] A10: Verify search purity, limits, hostile inputs and registration failures.
 - [x] A11: Verify browser search execution, cleanup and native capability honestly.
-- [ ] A12: Document read-only contracts, compatibility and observed corrections.
+- [x] A12: Document read-only contracts, compatibility and observed corrections.
 
 ## Exercise 3.2 incremental tasks
 
@@ -104,3 +104,5 @@
 - A10: Sliding-window rate limits, malformed input, cancellation, partial registration failure and read-only behavior passed.
 
 - A11: Actual Chrome 158 native getTools/executeTool returned matching search records; logout unregistered the tool; unsupported API retained human search.
+
+- A12: Read-only schema, budgets, provenance, current/legacy API differences and actual native test boundary documented.

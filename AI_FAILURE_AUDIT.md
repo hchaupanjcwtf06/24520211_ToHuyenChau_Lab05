@@ -141,3 +141,10 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - Browser acceptance uses real local WebSockets/Pusher SDKs/replica-set Change Streams with an isolated broker and injected identity fixture. It does not claim to automate Google account selection.
 - Google accepted the user's Admin credential; provider status changed from HTTP 404 to enabled after the user configured it. Two SDK clients received a real hosted Pusher private event. The user separately signed in with Google and confirmed real two-tab chat works. No credentials, access tokens or service-account JSON were printed or committed.
 - All 654 Lab04 path/hash pairs remain unchanged. Exercise 0/1 have no changes; Exercise 3 remains untouched/untracked. Submission screenshot capture is assigned to the user, and no evidence PDF was created.
+
+
+## Exercise 3 · API compatibility review
+
+- The supplied PDF uses an early navigator-based WebMCP proposal. Actual Chrome 158 capability probing found `document.modelContext` with `registerTool/getTools/executeTool`, without `navigator.modelContext`. Implemented feature detection, current inputSchema/annotations and registration AbortSignal, retaining a separately tested legacy adapter.
+- Native read-only execution and logout cleanup passed on the installed Chrome; no fabricated browser API or production polyfill was used. Official current and early API references are in README.
+- Evidence search uses the existing user-approved demonstration fixtures, not invented real telemetry or player event history.

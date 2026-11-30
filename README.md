@@ -271,3 +271,18 @@ The connectivity script uses your configured Google/Pusher services, prints stat
 6. Show the completed task plan and incremental Git log. Submission captures are delegated to the user as requested; no evidence PDF is generated.
 
 Exercise 2 contributes **26 commits**: its initial plan, 13 backend commits (including the first-publication recovery correction) and 12 frontend commits. Each completed task includes its own task-plan update and push; the final documentation commit does not retroactively mark earlier implementation tasks. The repo has 76 commits after Exercise 2.
+
+
+## Exercise 3 — Agentic Common Room
+
+Exercise 3 reuses the completed Exercise 2 React 19 split-context chat, Firebase modular authentication, verified Express 5 token boundary, Mongoose 8 replica-set Change Streams and private Pusher delivery. Its package is independent in `exercise 3`: frontend **5177**, API **3004**, MongoDB replica set `lab05ex3` on **27020**, database `lab05_exercise3`. Previous exercises and Lab04 are preserved. Run `npm.cmd install` then `npm.cmd run dev:full` from this folder. Local configuration reuses the user's existing service projects through ignored files; `.env.example` contains no credentials.
+
+### Exercise 3.1 — evidence discovery
+
+`searchEvidenceClips` exposes a strict JSON Schema with optional `player` (string, at most 80 characters), `map` (Erangel/Miramar/Taego or empty), and `limit` (1–20; default 12). It returns deterministic matching records, total count and explicit data provenance. Both human search and native tool execution use the same pure query. Returned records are copies; source fixtures are frozen. These 12 records reuse the user-approved demonstration catalog from Exercise 0 and make no assertion of real tournament telemetry. Read-only tool calls are limited to 100 per sliding minute per mounted tool; there is no network write.
+
+The PDF's early API uses `navigator.modelContext`, `parameters`, top-level `readOnlyHint` and `unregisterTool`. Current Chrome 158 uses `document.modelContext`, `inputSchema`, `annotations.readOnlyHint` and a registration `AbortSignal`. The capability adapter supports both contracts, prefers the current native API and never installs a fake production global. React registers once per stable tool set, aborts current registrations or unregisters legacy names on unmount, and handles delayed registration/partial failure. Ordinary unsupported browsers retain human search/chat and show an honest availability message.
+
+Actual local Chrome 158 native discovery/execution and logout cleanup passed with `--enable-experimental-web-platform-features`. Browser tests call the real `document.modelContext.getTools()` and `executeTool()`; native tool execution is not simulated with an injected registry. Unit tests use explicit doubles only to exercise legacy/unsupported/error lifecycles.
+
+References: [current WebMCP design](https://github.com/webmachinelearning/webmcp), [Chrome WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates), [early navigator API proposal](https://webmachinelearning.github.io/webmcp/docs/proposal.html). Mutation consent and final verification follow below after implementation.

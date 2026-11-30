@@ -1,7 +1,7 @@
 function validateReel(reel) {
   if (!reel || !/^[a-f\d]{24}$/i.test(reel._id) || typeof reel.title !== 'string' || !reel.title.trim()
     || !/^\/media\/[a-z0-9-]+\.mp4$/.test(reel.videoUrl) || !Number.isSafeInteger(reel.endorsements) || reel.endorsements < 0
-    || !Number.isFinite(reel.fps) || !Number.isFinite(reel.verticalRecoilDeg) || !Number.isFinite(reel.syncOffsetMs)) {
+    || !Number.isFinite(reel.fps) || !(reel.verticalRecoilDeg===null||Number.isFinite(reel.verticalRecoilDeg)) || !(reel.syncOffsetMs===null||Number.isFinite(reel.syncOffsetMs))) {
     throw new Error('Dữ liệu hồ sơ từ máy chủ không hợp lệ.');
   }
   return reel;

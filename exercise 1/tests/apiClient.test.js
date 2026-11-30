@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { endorseReel, getReels } from '../src/lib/api.js';
+import {reelFixtures} from '../server/fixtures.js';
 afterEach(() => vi.unstubAllGlobals());
 describe('abortable API client', () => {
+  it('accepts measured uploaded media with explicitly unknown telemetry',async()=>{vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>reelFixtures.map(clip=>({...clip,endorsements:0}))})));expect((await getReels())[0]).toMatchObject({fps:30,player:null,map:null,verticalRecoilDeg:null,syncOffsetMs:null});});
   it('passes AbortSignal and rejects invalid server data', async () => {
     const fetchMock = vi.fn(async () => ({ ok: true, json: async () => [null] }));
     vi.stubGlobal('fetch', fetchMock);

@@ -28,3 +28,4 @@ for(const [index,name] of files.entries()){
 const previous=path.join(output,'manifest.json'),demo=path.join(output,'demo-manifest.json');
 if(fs.existsSync(previous)&&!fs.existsSync(demo)){const records=JSON.parse(fs.readFileSync(previous,'utf8'));if(records.every(record=>record.file.startsWith('demo-')))fs.writeFileSync(demo,JSON.stringify(records,null,2)+'\n');}
 fs.writeFileSync(previous,JSON.stringify(manifest,null,2)+'\n');
+fs.writeFileSync(fileURLToPath(new URL('../server/media-manifest.json',import.meta.url)),JSON.stringify(manifest,null,2)+'\n');

@@ -4,7 +4,7 @@
 
 - [x] Initialize React frontend.
 - [ ] Configure Pusher Channels.
-- [ ] Configure Firebase modular authentication.
+- [x] Configure Firebase modular authentication.
 - [x] Implement pure chat reducer.
 - [ ] Implement leak-free useRealtimeRoom hook.
 - [ ] Implement chat interface.
@@ -66,7 +66,7 @@
 
 - [x] A01: Initialize React 19 client and validated public configuration.
 - [x] A02: Implement pure room/message reducer and split state/dispatch contexts.
-- [ ] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
+- [x] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
 - [ ] A04: Implement authenticated abortable HTTP client and snapshot hydration.
 - [ ] A05: Implement private-channel Pusher client with token-based authorization.
 - [ ] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
@@ -111,3 +111,5 @@
 - A01: Public configuration reports missing fields without invented service keys.
 
 - A02: Immutable transitions, stable-ID snapshot/live deduplication and stale-room guards passed.
+
+- A03: Firebase listener cleanup test passed; live popup verification remains separate.

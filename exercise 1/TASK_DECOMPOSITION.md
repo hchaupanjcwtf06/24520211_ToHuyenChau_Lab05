@@ -154,3 +154,12 @@
 - P01 plan: user reported the desktop reel appeared square. The previous grid width and feed height were independent; adjust the desktop frame proportions without replacing the approved videos.
 
 - P01 result: desktop outer feed ratio verified at 9:16 at 1440×900, 1366×768, 1280×720 and 1024×768. Mobile 390×844/320×760 retains full available viewport height. All six checks passed cover/snap, actual visible-only playback, no horizontal overflow, minimum 44px controls and axe; lint/build passed. QA captures inspected; no submission PDF generated.
+
+## Follow-up: user-provided videos
+
+- [ ] V01: Inspect the three original MOV files, record actual stream metadata and protect raw originals from Git.
+- [ ] V02: Convert the first up-to-60 seconds of each source to browser-compatible portrait MP4, preserve honest FPS metadata, and verify decoded outputs.
+- [ ] V03: Replace Exercise 1 feed media and migrate existing local records without resetting IDs or endorsement counters; do not invent clip identities or telemetry.
+- [ ] V04: Verify real browser playback, duration, seeking, scroll/pause, mobile layout and document actual source limitations; update shared README/audit and push.
+
+- Video plan: user authorized importing exactly the three files in root `video/`, taking 00:00–01:00 when longer than one minute. Preserve all original bytes. Source player/map/credit information is not yet supplied and must not be guessed.

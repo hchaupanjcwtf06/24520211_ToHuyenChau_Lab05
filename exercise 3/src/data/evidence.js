@@ -1,4 +1,4 @@
-/** User-approved local fixtures. These do not assert real footage or event history. */
+/** User-approved catalog from Exercise 0; illustrative metrics reused from Exercise 1. No real footage, telemetry or event-history claim. */
 const records = [
   { _id: 'evidence-hm-01', tag: 'himass', stage: 'qualifiers', map: 'Erangel', title: 'Chuyển góc tiếp cận', duration: '02:18', view: 'Handcam POV', note: 'Theo dõi cách chuyển góc nhìn và điều chỉnh vị trí ở khu nhà phía đông.' },
   { _id: 'evidence-tv-01', tag: 'tanvuu', stage: 'qualifiers', map: 'Miramar', title: 'Giữ góc đường chân trời', duration: '01:42', view: 'POV thi đấu', note: 'Góc nhìn từ sườn đồi, tập trung vào nhịp quan sát và kiểm soát khoảng trống.' },
@@ -16,6 +16,9 @@ const records = [
 
 export const evidenceClips = Object.freeze(records.map(record => Object.freeze({
   ...record,
+  fps: 60,
+  verticalRecoilDeg: {Erangel: 1.4, Miramar: 2.1, Taego: 1.8}[record.map],
+  syncOffsetMs: 0,
   playerName: record.tag === 'himass' ? 'Himass' : 'TanVuu',
 })));
 

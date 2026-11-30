@@ -24,7 +24,7 @@
 }
 ```
 
-Returns {total, clips, provenance}; clips have stable _id, playerName, map, title, stage, duration, view and note. The result is a copy. Zero matches returns an empty clips array. Invalid inputs return a structured error.
+Returns {total, clips, provenance}; clips have stable _id, playerName, map, title, stage, duration, view, note and illustrative fps/verticalRecoilDeg/syncOffsetMs. These metrics reuse the user-approved Exercise 1 fixtures. The result is a copy. Zero matches returns an empty clips array. Invalid inputs return a structured error.
 
 ## sendSupportMessage inputSchema
 

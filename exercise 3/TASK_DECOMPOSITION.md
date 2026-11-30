@@ -126,3 +126,5 @@
 - B09: Native Chrome denial, forged fields, wrong room, abort and synthetic approval produced zero POSTs; unit tests verify write quotas, fail-closed interaction and StrictMode lifecycle.
 
 - B10: Approved tool integration persisted one verified-identity document, recovered from first-publication failure and broadcast the same stable ID; denied attempt created no document.
+
+- A02: Catalog retains stable immutable records and now includes the existing approved Exercise 1 FPS/recoil/sync values by map; no real telemetry claim.

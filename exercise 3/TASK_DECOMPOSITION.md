@@ -65,7 +65,7 @@
 
 - [x] B01: Define strict sendSupportMessage input schema and validation.
 - [x] B02: Implement cancelable human approval state with deny-by-default decisions.
-- [ ] B03: Build an accessible approval dialog with exact room/message preview.
+- [x] B03: Build an accessible approval dialog with exact room/message preview.
 - [ ] B04: Implement client.requestUserInteraction consent before any mutation request.
 - [ ] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
 - [ ] B06: Register mutation tool with session/room lifecycle and stale-call guards.
@@ -110,3 +110,5 @@
 - B01: Strict room/message validation rejects unknown fields, client identity and model-supplied confirmation flags.
 
 - B02: Matching decisions, concurrency denial, cancellation, disposal, timeout and strict boolean approval passed.
+
+- B03: Dialog previews escaped exact content/room, focuses rejection by default and ignores synthetic approval clicks.

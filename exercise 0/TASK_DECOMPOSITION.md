@@ -7,10 +7,10 @@ zero-effect pagination and a responsive evidence dashboard.
 
 ## Exercise 0.1
 
-- [ ] Initialize React 19 project.
-- [ ] Implement pure appReducer.
-- [ ] Separate state and dispatch contexts.
-- [ ] Implement theme toggle and DOM synchronization.
+- [x] Initialize React 19 project.
+- [x] Implement pure appReducer.
+- [x] Separate state and dispatch contexts.
+- [x] Implement theme toggle and DOM synchronization.
 
 ## Exercise 0.2
 
@@ -54,7 +54,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] A09: Synchronize document theme in a cleanup-safe effect.
 - [x] A10: Add accessible tab navigation and exercise workspace shell.
 - [x] A11: Add Profiler regression coverage for dispatch isolation.
-- [ ] A12: Document the Lab04 → Lab05 migration and Exercise 0.1 checks.
+- [x] A12: Document the Lab04 → Lab05 migration and Exercise 0.1 checks.
 
 ## Exercise 0.2 — incremental commits
 
@@ -102,3 +102,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A10: Workspace heading, navigation semantics and tab round-trip integration passed.
 
 - A11: React Profiler callbacks show zero theme commits during sibling and parent state updates; opt-in browser console diagnostics added.
+
+- A12: Migration references, verified checks and manual DevTools evidence steps documented; actual setup failures logged in shared audit.

@@ -57,7 +57,7 @@
 - [x] A07: Integrate stable React registration lifecycle and session-scoped tools.
 - [x] A08: Add an accessible human evidence-search interface using the same query logic.
 - [x] A09: Expose live tool availability and helpful unsupported-browser state.
-- [ ] A10: Verify search purity, limits, hostile inputs and registration failures.
+- [x] A10: Verify search purity, limits, hostile inputs and registration failures.
 - [ ] A11: Verify browser search execution, cleanup and native capability honestly.
 - [ ] A12: Document read-only contracts, compatibility and observed corrections.
 
@@ -100,3 +100,5 @@
 - A08: Human evidence search uses the same pure query: player/map filtering and safe hostile text passed.
 
 - A09: Tool availability renders native readiness and an honest unsupported-browser alternative.
+
+- A10: Sliding-window rate limits, malformed input, cancellation, partial registration failure and read-only behavior passed.

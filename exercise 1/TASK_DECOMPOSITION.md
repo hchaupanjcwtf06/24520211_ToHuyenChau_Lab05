@@ -60,7 +60,7 @@
 - [x] B09: Test schema validation and GET routes against real MongoDB.
 - [x] B10: Stress-test simultaneous endorsement requests against real MongoDB.
 - [x] B11: Verify validation, missing IDs and API error responses.
-- [ ] B12: Document verified backend commands, contracts and failure audit.
+- [x] B12: Document verified backend commands, contracts and failure audit.
 
 ## Exercise 1.1 — frontend incremental tasks
 
@@ -109,3 +109,5 @@
 - B10: Real MongoDB persisted all 100 simultaneous increments with unique sequential returned counts and exact final total.
 
 - B11: Malformed IDs/JSON, oversized payloads, missing documents/routes and async failure redaction passed.
+
+- B12: Shared API contracts, isolated database commands and real concurrency results documented; actual Mongoose seed failure audited.

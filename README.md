@@ -1,11 +1,12 @@
 # Lab05 · 24520211 · Tô Huyền Châu
 
-One repository contains a separate directory for each exercise. Implementation currently covers Exercise 0 only.
+One repository contains a separate directory for each exercise. Exercise 0 and Exercise 1 are tracked below.
 
 | Exercise | Directory | Task decomposition |
 | --- | --- | --- |
 | 0.1, 0.2 and Sprint 1 | [exercise 0](exercise%200/) | [TASK_DECOMPOSITION](exercise%200/TASK_DECOMPOSITION.md) |
-| 1–3 | Reserved directories | Added when those exercises begin |
+| 1.1, 1.2 and Sprint 2 | [exercise 1](exercise%201/) | [TASK_DECOMPOSITION](exercise%201/TASK_DECOMPOSITION.md) |
+| 2–3 | Reserved directories | Added when those exercises begin |
 
 ## Working rules
 
@@ -73,7 +74,42 @@ No source array is copied into a second `useState` via an effect. The only appli
 
 The user explicitly approved fake data and no on-screen fixture label. Titles, durations, map/stage assignments and notes are local fixtures for testing this interface. The three landscape previews are original SVG illustrations in `EvidenceCard.jsx`; they are not footage captures. No real ban chronology, tournament statistics or verified telemetry is asserted by these fixtures. No remote image, API credential, authentication service or video backend is needed for Exercise 0.
 
-Exercises 1–3 (video playback, atomic counters, real-time chat, authentication and WebMCP) remain separate work. This implementation prepares the reducer/context structure they can extend.
+Exercise 1 extends these patterns for video playback and atomic counters below. Exercises 2–3 (real-time chat, authentication and WebMCP) remain separate work.
+
+## Exercise 1.2 · Reels API
+
+Run commands in `exercise 1/`. Node.js 24 and the installed MongoDB 8.3 binary were used for verification. Use `.env.example` as the configuration reference; credentials are not needed for the isolated local database.
+
+```powershell
+cd "exercise 1"
+npm.cmd ci
+# Terminal 1: MongoDB on loopback port 27018, project-local storage
+npm.cmd run db
+# Terminal 2: insert missing demo records; existing counters are preserved
+npm.cmd run seed
+npm.cmd run server
+```
+
+`MONGOD_BIN` overrides the installed MongoDB executable path. `MONGODB_URI` and `PORT` override the default database and API port (3002). Database files/logs live in ignored `.local-data/`. Existing databases and the standard port 27017 are not changed.
+
+| Endpoint | Contract |
+| --- | --- |
+| `GET /api/health` | 200 when MongoDB is connected; 503 otherwise |
+| `GET /api/v2/reels` | Stable order by `position`, then `_id` |
+| `GET /api/v2/reels/:id` | Single stored document; 400 malformed ID / 404 missing |
+| `PATCH /api/v2/reels/:id/endorse` | No editable body; one `$inc: { endorsements: 1 }`, `new: true`, `runValidators: true`; returns updated document |
+
+The Mongoose 8 schema uses numeric nonnegative `endorsements`, telemetry fields, timestamps and compound indexes. Express 5 handles rejected async routes through JSON error middleware. Each successful PATCH counts once; this exercise does not implement the distinct-voter signature/idempotency capstone from Homework 1.
+
+Verification uses real `mongod` processes on temporary ports, not an in-memory JavaScript model. One test sends 100 simultaneous HTTP PATCH requests, verifies every response count, and checks the final persisted total. A separate check proves reseeding preserves counters.
+
+To reproduce the stress demonstration against the running development API (this increases the first demo reel's counter):
+
+```powershell
+npm.cmd run stress -- 100
+```
+
+Frontend integration and final browser verification are recorded in the Exercise 1.1 section when complete.
 
 ## Verification results
 

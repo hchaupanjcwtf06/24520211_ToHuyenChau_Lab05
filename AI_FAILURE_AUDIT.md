@@ -1,5 +1,21 @@
 # AI failure audit · Lab05
 
+## Exercise 1 · Mongoose upsert mutates update input
+
+- Context: seed approved immutable reel fixtures using `$setOnInsert` without overwriting counters.
+- Broken snippet: `{ $setOnInsert: record }` with an `Object.freeze()` fixture.
+- Observed in real MongoDB integration setup: `TypeError: Cannot add property __v, object is not extensible`; the earlier mock-only seed contract test did not expose Mongoose's update decoration.
+- Cause: Mongoose decorates the update payload with its version key; an immutable domain fixture cannot be passed directly to that mutable API boundary.
+- Correction: `{ $setOnInsert: { ...record } }`; add a regression assertion that the actual update payload is a separate object.
+- Verification: real persisted GET/schema/seed tests passed after the fix; reseeding preserved existing endorsements. The 100-request concurrent increment test also passed against real MongoDB.
+
+## Exercise 1 · Git ignore line-ending gate
+
+- Context: add an ignore rule for project-local MongoDB storage.
+- Observed: staged whitespace checking rejected CRLF lines in the existing root `.gitignore`; the MongoDB launcher test itself passed.
+- Correction: normalize only selected text files to LF before staging, preserve video binaries, and retry the uncommitted task. No empty commit was used.
+- Verification: B08 was committed and pushed after the whitespace check passed.
+
 Shared log for all exercises. Record actual failures only; do not invent implementation incidents.
 
 ## Audit format

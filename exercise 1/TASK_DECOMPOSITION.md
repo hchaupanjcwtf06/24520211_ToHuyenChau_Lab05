@@ -66,7 +66,7 @@
 
 - [x] A01: Prepare approved 60fps video assets and verify actual frame rate.
 - [x] A02: Implement pure reel reducer and separate state/dispatch providers.
-- [ ] A03: Add abortable API client with HTTP error handling.
+- [x] A03: Add abortable API client with HTTP error handling.
 - [ ] A04: Add data-loading lifecycle, retry and request cancellation.
 - [ ] A05: Implement ReelCard media markup and semantic metadata.
 - [ ] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
@@ -115,3 +115,5 @@
 - A01: FFmpeg decoded all three MP4 files at 60fps with exactly 360 frames each; generated-demo provenance recorded.
 
 - A02: Deterministic immutable transitions, invalid IDs and non-regressing returned counters passed.
+
+- A03: AbortSignal forwarding, invalid responses and single-attempt mutation errors verified.

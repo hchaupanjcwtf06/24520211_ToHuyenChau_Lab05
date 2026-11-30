@@ -1,7 +1,8 @@
 import { EvidenceCard } from './EvidenceCard.jsx';
 import { paginateEvidence } from '../state/pagination.js';
+import { EmptyResults } from './EmptyResults.jsx';
 
-export function EvidenceGrid({ clips, page, pageSize = 6 }) {
+export function EvidenceGrid({ clips, page, pageSize = 6, onReset }) {
   const { visibleItems } = paginateEvidence(clips, page, pageSize);
 
   return (
@@ -10,7 +11,7 @@ export function EvidenceGrid({ clips, page, pageSize = 6 }) {
         <div className="evidence-grid">
           {visibleItems.map(clip => <EvidenceCard key={clip._id} clip={clip} />)}
         </div>
-      ) : <p>Không tìm thấy hồ sơ phù hợp.</p>}
+      ) : <EmptyResults onReset={onReset} />}
     </section>
   );
 }

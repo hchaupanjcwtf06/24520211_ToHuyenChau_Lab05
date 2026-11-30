@@ -59,7 +59,7 @@ zero-effect pagination and a responsive evidence dashboard.
 ## Exercise 0.2 — incremental commits
 
 - [x] B01: Define approved evidence fixtures with stable document IDs.
-- [ ] B02: Add pure search/player/stage filtering selectors and tests.
+- [x] B02: Add pure search/player/stage filtering selectors and tests.
 - [ ] B03: Add pure pagination selectors and boundary tests.
 - [ ] B04: Implement filter/page reducer actions and reset invariants.
 - [ ] B05: Add accessible evidence filter controls.
@@ -106,3 +106,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A12: Migration references, verified checks and manual DevTools evidence steps documented; actual setup failures logged in shared audit.
 
 - B01: Twelve immutable fixture records validated for unique IDs and valid player/stage fields; no factual event dates asserted.
+
+- B02: Combined filters, Vietnamese accent normalization, empty queries and source immutability tests passed.

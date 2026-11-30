@@ -49,7 +49,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] A04: Verify reducer determinism, immutability and invalid input behavior.
 - [x] A05: Declare separate state and dispatch contexts.
 - [x] A06: Implement reducer-backed AppProvider.
-- [ ] A07: Add guarded context hooks and provider tests.
+- [x] A07: Add guarded context hooks and provider tests.
 - [ ] A08: Add dispatch-only accessible ThemeToggle.
 - [ ] A09: Synchronize document theme in a cleanup-safe effect.
 - [ ] A10: Add accessible tab navigation and exercise workspace shell.
@@ -92,3 +92,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - A05: Strict lint passed; distinct named contexts default to null for guarded consumers.
 
 - A06: Provider integration test passed: dispatch updates the separate state channel.
+
+- A07: Provider-boundary errors and dispatch identity checks passed.

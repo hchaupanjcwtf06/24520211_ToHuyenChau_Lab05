@@ -1,0 +1,85 @@
+# Exercise 2 - Real-Time Chat
+
+## Exercise 2.1
+
+- [ ] Initialize React frontend.
+- [ ] Configure Pusher Channels.
+- [ ] Configure Firebase modular authentication.
+- [ ] Implement pure chat reducer.
+- [ ] Implement leak-free useRealtimeRoom hook.
+- [ ] Implement chat interface.
+
+## Exercise 2.2
+
+- [ ] Initialize Express 5 backend.
+- [ ] Configure MongoDB replica set.
+- [ ] Implement Message schema.
+- [ ] Implement Firebase token verification.
+- [ ] Implement authenticated message API.
+- [ ] Implement MongoDB Change Streams.
+- [ ] Integrate Pusher broadcasting.
+
+## Verification
+
+- [ ] Verify Google authentication.
+- [ ] Verify real-time messaging across two tabs.
+- [ ] Verify room isolation.
+- [ ] Verify one active WebSocket across 15 messages.
+- [ ] Verify unauthorized requests return 401.
+- [ ] Run lint and production build.
+- [ ] Capture screenshots.
+- [ ] Update README and AI audit.
+
+## Progress Log
+
+- Created task decomposition before implementation.
+
+## Execution and evidence rules
+
+- Scope: PDF Exercise 2.1/2.2; use React 19, Express 5, Mongoose 8, Firebase modular SDK and Pusher Channels.
+- Preserve Exercise 0/1 and the strictly read-only, untracked Lab04 reference.
+- One root README and AI_FAILURE_AUDIT; no additional exercise README/audit.
+- Each completed task updates BOTH its detailed checkbox and corresponding overview checkbox before its own commit/push. Do not defer overview updates to the final commit.
+- At least 11 meaningful implementation commits per subexercise, plus this planning commit.
+- Use the strictest PDF socket requirement: one connection per mounted authenticated chat across 20+ messages; room changes fully tear down the old client.
+- Use real MongoDB replica-set Change Streams in integration tests.
+- Do not fabricate Pusher/Firebase credentials or claim live Google/Pusher verification from mocks. Local test doubles must be explicitly identified in documentation.
+- User supplies real service configuration in ignored local files. Awaiting confirmation about existing Pusher/Firebase projects.
+- User captures submission screenshots; no evidence PDF.
+
+## Exercise 2.2 — incremental tasks
+
+- [ ] B01: Initialize backend dependencies, lint/test tooling and environment contract.
+- [ ] B02: Launch an isolated local MongoDB replica set and verify readiness.
+- [ ] B03: Define validated Message schema, DTO and stable document IDs.
+- [ ] B04: Verify Firebase bearer tokens and derive trusted sender identity.
+- [ ] B05: Implement authenticated room-scoped message history API.
+- [ ] B06: Implement validated authenticated posting and unauthorized-write tests.
+- [ ] B07: Configure Pusher server SDK and private-channel authorization.
+- [ ] B08: Broadcast inserted messages from MongoDB Change Streams only.
+- [ ] B09: Add stream error recovery/resume and shutdown cleanup.
+- [ ] B10: Integrate startup, database, stream health and graceful shutdown.
+- [ ] B11: Verify real replica-set persistence, stream routing and auth boundaries.
+- [ ] B12: Document backend setup/results and actual AI failure audit.
+
+## Exercise 2.1 — incremental tasks
+
+- [ ] A01: Initialize React 19 client and validated public configuration.
+- [ ] A02: Implement pure room/message reducer and split state/dispatch contexts.
+- [ ] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
+- [ ] A04: Implement authenticated abortable HTTP client and snapshot hydration.
+- [ ] A05: Implement private-channel Pusher client with token-based authorization.
+- [ ] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
+- [ ] A07: Implement accessible room navigation and responsive chat workspace.
+- [ ] A08: Implement stable-ID message rendering, room isolation and safe text output.
+- [ ] A09: Implement dispatch-only composer with pending/error handling.
+- [ ] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
+- [ ] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
+- [ ] A12: Finalize documented verification and user screenshot instructions.
+
+## External service checks — never tick using a mock
+
+- [ ] User-provided Pusher Channels configuration is present locally.
+- [ ] User-provided Firebase web/admin configuration is present locally.
+- [ ] Actual Google popup sign-in verified with the user's project.
+- [ ] Hosted Pusher delivery verified across authenticated browser tabs.

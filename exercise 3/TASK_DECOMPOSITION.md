@@ -64,7 +64,7 @@
 ## Exercise 3.2 incremental tasks
 
 - [x] B01: Define strict sendSupportMessage input schema and validation.
-- [ ] B02: Implement cancelable human approval state with deny-by-default decisions.
+- [x] B02: Implement cancelable human approval state with deny-by-default decisions.
 - [ ] B03: Build an accessible approval dialog with exact room/message preview.
 - [ ] B04: Implement client.requestUserInteraction consent before any mutation request.
 - [ ] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
@@ -108,3 +108,5 @@
 - A12: Read-only schema, budgets, provenance, current/legacy API differences and actual native test boundary documented.
 
 - B01: Strict room/message validation rejects unknown fields, client identity and model-supplied confirmation flags.
+
+- B02: Matching decisions, concurrency denial, cancellation, disposal, timeout and strict boolean approval passed.

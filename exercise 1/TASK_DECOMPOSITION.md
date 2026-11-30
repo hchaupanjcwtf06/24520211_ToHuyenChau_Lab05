@@ -69,7 +69,7 @@
 - [x] A03: Add abortable API client with HTTP error handling.
 - [x] A04: Add data-loading lifecycle, retry and request cancellation.
 - [x] A05: Implement ReelCard media markup and semantic metadata.
-- [ ] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
+- [x] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
 - [ ] A07: Add accessible playback, mute and motion controls.
 - [ ] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
 - [ ] A09: Add native CSS telemetry marquee and reduced-motion support.
@@ -121,3 +121,5 @@
 - A04: Validated loading and unresolved-request cancellation passed.
 
 - A05: Article/video semantics and inline muted media attributes passed; production build verified.
+
+- A06: Observer threshold, offscreen pause, late play resolution race and disconnect cleanup passed.

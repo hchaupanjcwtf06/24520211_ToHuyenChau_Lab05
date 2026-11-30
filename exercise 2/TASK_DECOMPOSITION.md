@@ -21,12 +21,12 @@
 
 ## Verification
 
-- [ ] Verify Google authentication.
-- [ ] Verify real-time messaging across two tabs.
-- [ ] Verify room isolation.
-- [ ] Verify one active WebSocket across 15 messages.
-- [ ] Verify unauthorized requests return 401.
-- [ ] Run lint and production build.
+- [x] Verify Google authentication.
+- [x] Verify real-time messaging across two tabs.
+- [x] Verify room isolation.
+- [x] Verify one active WebSocket across 15 messages.
+- [x] Verify unauthorized requests return 401.
+- [x] Run lint and production build.
 - [ ] Capture screenshots.
 - [x] Update README and AI audit.
 
@@ -44,7 +44,7 @@
 - Use the strictest PDF socket requirement: one connection per mounted authenticated chat across 20+ messages; room changes fully tear down the old client.
 - Use real MongoDB replica-set Change Streams in integration tests.
 - Do not fabricate Pusher/Firebase credentials or claim live Google/Pusher verification from mocks. Local test doubles must be explicitly identified in documentation.
-- User confirmed both service projects exist and will fill the ignored local `.env`. Real service verification remains pending until configuration and sign-in are available.
+- User supplied ignored local configuration and Admin JSON. Google OAuth accepted the service account; Google provider is enabled; two hosted Pusher SDK clients received a signed private event. User explicitly confirmed actual Google login and two-tab chat work (2026-11-30).
 - User captures submission screenshots; no evidence PDF.
 
 ## Exercise 2.2 — incremental tasks
@@ -74,15 +74,15 @@
 - [x] A08: Implement stable-ID message rendering, room isolation and safe text output.
 - [x] A09: Implement dispatch-only composer with pending/error handling.
 - [x] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
-- [ ] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
+- [x] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
 - [ ] A12: Finalize documented verification and user screenshot instructions.
 
 ## External service checks — never tick using a mock
 
-- [ ] User-provided Pusher Channels configuration is present locally.
-- [ ] User-provided Firebase web/admin configuration is present locally.
-- [ ] Actual Google popup sign-in verified with the user's project.
-- [ ] Hosted Pusher delivery verified across authenticated browser tabs.
+- [x] User-provided Pusher Channels configuration is present locally.
+- [x] User-provided Firebase web/admin configuration is present locally.
+- [x] Actual Google popup sign-in verified with the user's project.
+- [x] Hosted Pusher delivery verified across authenticated browser tabs.
 
 - B01: Configuration validation passed; local secrets and replica-set data are ignored.
 
@@ -129,3 +129,7 @@
 - A10: Regression tests passed: aborted stale snapshots cannot hydrate or clear current loading; Firebase listener failures settle the session.
 
 - B09: Real replica-set regression passed: first insert is replayed after failed Pusher publication using the initial post-batch resume token.
+
+- Live verification: user reported “ok rồi dùng tốt” after opening the real app, Google sign-in and two-tab messaging. Credentials were never printed or staged.
+
+- A11: Final suite passed with real replica-set tests, two-tab 25-message socket stability, reconnect, room isolation, 401 and accessible 1440/390/320px layouts; user confirmed live Google and hosted chat.

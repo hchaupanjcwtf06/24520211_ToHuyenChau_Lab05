@@ -3,6 +3,8 @@ import { useReelState } from './context/contexts.js';
 import { useLoadReels } from './hooks/useLoadReels.js';
 import { ReelCard } from './components/ReelCard.jsx';
 
+import { FeedControls } from './components/FeedControls.jsx';
+
 function Workspace() {
   const { reels, status, loadError, activeId } = useReelState();
   const retry = useLoadReels();
@@ -10,7 +12,7 @@ function Workspace() {
   return (
     <div className="reels-app">
       <a className="skip-link" href="#reel-feed">Chuyển đến video</a>
-      <header className="app-header"><a href="./" className="brand"><span className="brand-mark" aria-hidden="true">E↗</span><span>Evidence<span className="brand-sub">REELS / 05</span></span></a><span className="header-caption">Cộng đồng / Kho góc nhìn</span><span className="lab-badge">LAB 05 · EX 01</span></header>
+      <header className="app-header"><a href="./" className="brand"><span className="brand-mark" aria-hidden="true">E↗</span><span>Evidence<span className="brand-sub">REELS / 05</span></span></a><span className="header-caption">Cộng đồng / Kho góc nhìn</span><span className="lab-badge">LAB 05 · EX 01</span><FeedControls /></header>
       <div className="reels-layout">
         <aside className="intro-panel"><p className="eyebrow">EVIDENCE ARCHIVE / CHAPTER 01</p><h1>Mỗi khung hình.<br />Một góc nhìn<span>.</span></h1><p className="intro-copy">Khám phá bộ sưu tập góc nhìn của Himass & TanVuu. Theo dõi, đối chiếu và cùng cộng đồng lên tiếng.</p><div className="intro-divider" /><p className="intro-note">Cuộn để xem tiếp <span aria-hidden="true">↓</span></p><p className="collection-label">03 REELS / 60 FPS</p></aside>
         <main id="reel-feed" className="reel-feed" tabIndex={0} aria-label="Video reels, cuộn dọc để xem tiếp">

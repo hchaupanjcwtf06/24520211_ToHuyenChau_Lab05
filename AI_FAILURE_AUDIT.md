@@ -156,3 +156,14 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - React's strict lint rejected a mutable `active` variable captured inside a render-time memo. Moved the imperative lifecycle state into the external `createSupportScope` factory. Scope activation/deactivation supports StrictMode effect replay; changed rooms invalidate stale tool callbacks. No lint rule was suppressed.
 - One ad hoc test command duplicated the script's existing `--configLoader native` option, so the CLI rejected it before running tests. The task runner uses the single configured option; subsequent targeted checks passed.
 - Native Chrome checks verified that rejected requests, synthetic approval clicks, invalid fields, cross-room requests and canceled pending approval produce zero POST requests. Approved native execution produced one persisted document and delivered it to the second tab. These use native WebMCP with an explicitly injected test identity/local Pusher broker; hosted service verification is recorded separately.
+
+
+## Exercise 3 · final verification and evidence boundaries
+
+- 59 unit/integration tests in 37 files, 16 Chrome acceptance checks, strict lint and production build passed. Lighthouse Accessibility measured **100/100** on the authenticated workspace. Separate native approval dialog audits passed at 1440/390/320px with real keyboard input. No axe rule is disabled.
+- Current Chrome 158 supports native document-based WebMCP only when experimental web platform features are enabled in this environment. The default-feature probe returned false; the enabled-feature probe and actual getTools/executeTool tests passed. README explains the required feature flag and preserves manual fallback.
+- Native protocol tests used actual WebMCP with a test identity and local Pusher broker; real configured Google/Pusher connectivity was tested separately. The user confirmed actual Google login and hosted two-tab chat at the Exercise 3 URL. No mock identity is available through the production entry.
+- Native denial/cancellation/synthetic clicks produced no POST. One approved action persisted once and broadcast to the other tab. Real replica-set regression confirms recovery after first-publication failure. No automatic retry of uncertain writes is performed.
+- React StrictMode replay, room change, logout/unmount, delayed registration and partial failure have lifecycle tests. Approval data is frozen; untrusted fields cannot provide consent or sender identity.
+- Evidence/metrics reuse previously approved demonstration values only. No real telemetry or tournament findings are invented.
+- All 654 Lab04 files match the baseline; Exercise 0/1/2 are unchanged. Private local configuration is ignored. The user captures submission screenshots; no evidence PDF was created.

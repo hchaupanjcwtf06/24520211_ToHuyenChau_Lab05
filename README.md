@@ -286,3 +286,65 @@ The PDF's early API uses `navigator.modelContext`, `parameters`, top-level `read
 Actual local Chrome 158 native discovery/execution and logout cleanup passed with `--enable-experimental-web-platform-features`. Browser tests call the real `document.modelContext.getTools()` and `executeTool()`; native tool execution is not simulated with an injected registry. Unit tests use explicit doubles only to exercise legacy/unsupported/error lifecycles.
 
 References: [current WebMCP design](https://github.com/webmachinelearning/webmcp), [Chrome WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates), [early navigator API proposal](https://webmachinelearning.github.io/webmcp/docs/proposal.html). Mutation consent and final verification follow below after implementation.
+
+
+### Exercise 3.2 — human-approved agent writes
+
+`sendSupportMessage` accepts only `{roomId, message}`: known room IDs `appeal/tactical`, 1–2000 trimmed message characters, no extra approval/identity fields. It first verifies the active signed-in session and selected room, then awaits `client.requestUserInteraction`. A native interaction hook is used if offered by the legacy execution client; the current API's application-owned consent client opens the human dialog. The exact frozen room/message is shown before any POST. Only explicit approval from a trusted click or keyboard event permits dispatch. Synthetic element clicks, false/undefined decisions, malformed input, timeout, cancellation, logout and changed rooms cannot authorize a pending write. Identity/room are checked again after consent.
+
+Approval defaults keyboard focus to rejection, traps focus inside a native modal dialog, supports Escape, restores focus and escapes message text. Tailwind CSS 4 runs through the Vite plugin; the dialog uses a CSS Module with Tailwind utilities, and Lucide provides imported SVG icons. No styled-components/phosphor dependency is used. The tool budget is 20 approved writes per sliding minute; one approval can be pending per workspace, and it expires after 120 seconds. API requests carry fresh Firebase bearer tokens, and sender identity remains server-derived. The existing human composer is an explicit human submission path; agent-tool consent is enforced in the registered browser workflow.
+
+Approved responses and Change Stream events merge by stable `_id`, so receiving both does not duplicate the message. Real replica-set integration verifies an approved action creates one document and the first-publication retry replays the same ID after a simulated Pusher outage. Cancellation before dispatch prevents the request; an approved in-flight request may already have committed, so uncertain writes must be reconciled from history rather than retried automatically.
+
+`public/llms.txt` is served at **/llms.txt** and describes actual schemas, endpoints, tool budgets, token boundaries, demonstration provenance and consent policy. Search results include the existing Exercise 1 illustrative FPS/recoil/sync values by map; these are not measured real-player telemetry.
+
+### Exercise 3 verification
+
+| Check | Result / evidence boundary |
+| --- | --- |
+| Strict lint and production build | Passed |
+| Unit/integration suite | **59 passed in 37 files**, including real local MongoDB replica sets, auth/API boundaries, pure search, StrictMode, consent, lifecycle, quotas and stream recovery |
+| Chrome acceptance | **16 passed**: real native search/discovery/cleanup, unsupported fallback, denied/synthetic/invalid/aborted writes, approved two-tab delivery, public llms.txt, 25-message socket stability, reconnect, isolation, 401 and 1440/390/320px accessibility |
+| Lighthouse Accessibility | **100/100**, measured on the signed-in workspace; the passing native dialog also has separate axe/keyboard/mobile checks |
+| Real service configuration | Google OAuth accepted Admin credentials, Google provider enabled, two hosted private Pusher SDK connections received the same event |
+| Actual hosted app | User confirmed Google sign-in and two-tab Exercise 3 chat work: “dùng tốt nhé” (2026-11-30) |
+| Preserved files | All 654 Lab04 path/hash pairs unchanged; Exercise 0/1/2 have zero diff; local secrets/Admin JSON remain ignored |
+
+Native browser tests use actual Chrome 158 `document.modelContext`, not an injected registry. Their Firebase identity is an explicit test fixture, and Pusher uses real SDKs/WebSockets against a local protocol broker plus real replica-set Change Streams. This is distinct from the separately verified hosted-service connectivity and user-confirmed Google/chat check. The Lighthouse number is the measured accessibility category, not a claim of exhaustive manual WCAG conformance or an overall performance score. Temporary QA reports/captures live in ignored `tmp`.
+
+From `exercise 3`:
+
+```powershell
+npm.cmd run check
+npm.cmd run test:browser
+node --env-file=.env scripts/check-services.js
+```
+
+### Native WebMCP demonstration and screenshot capture
+
+The installed Chrome 158 did not expose WebMCP with default settings. For native demonstrations, enable **Experimental Web Platform features** at `chrome://flags/#enable-experimental-web-platform-features` and relaunch Chrome, or launch a development Chrome with `--enable-experimental-web-platform-features`. Use localhost/127.0.0.1 or HTTPS. The app shows honest unsupported status until the browser provides the API; manual search/chat remain available.
+
+After signing in at **http://127.0.0.1:5177/**, open Chrome DevTools Console. The current API can discover and run the same registered tools:
+
+```js
+const tools = await document.modelContext.getTools();
+const search = tools.find(tool => tool.name === 'searchEvidenceClips');
+await document.modelContext.executeTool(search, { player: 'Himass', limit: 2 });
+
+const support = tools.find(tool => tool.name === 'sendSupportMessage');
+document.modelContext.executeTool(support, {
+  roomId: 'appeal',
+  message: 'Tin hỗ trợ cần người dùng xác nhận.'
+}).then(console.log);
+// The promise waits for the visible human dialog. Select the matching room first.
+```
+
+Capture submission evidence yourself as requested:
+
+1. Show native search output and read-only metadata, plus human player/map filtering.
+2. Invoke the support tool, show exact room/message preview, reject it and show zero message POSTs in Network. Repeat and approve; show one POST, one stored document and delivery to the second tab.
+3. Preserve DevTools Network WS logs while sending 20+ messages; show one active connection per tab. Change rooms/logout and show teardown.
+4. Show /llms.txt, the mobile approval dialog, keyboard focus and the passing Lighthouse Accessibility category.
+5. Show the incremental task decomposition/Git log and explain Change Stream recovery/verified sender identity. Hide local credentials.
+
+No evidence PDF is generated. Submission screenshot items are marked as delegated to the user, not as agent-produced captures. Exercise 3 contributes **26 commits**: the initial plan, 13 Exercise 3.1 commits (including approved telemetry reuse) and 12 Exercise 3.2 commits. Each completed task was updated and pushed at its own step. The repository now contains 102 commits.

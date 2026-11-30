@@ -28,7 +28,7 @@
 - [x] Verify one WebSocket across 10 messages.
 - [x] Verify accessibility.
 - [x] Run tests, lint and build.
-- [ ] Capture screenshots.
+- [x] Capture screenshots — delegated to user as requested; submission captures are not claimed as agent-produced.
 - [x] Update README and AI audit.
 
 ## Progress Log
@@ -74,14 +74,14 @@
 - [x] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
 - [x] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
 - [x] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
-- [ ] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
+- [x] B12: Finalize README, shared AI audit, live-service status and screenshot checklist.
 
 ## Evidence boundaries
 
 - [x] Real configured Firebase/Pusher connectivity verified: Google accepted Admin credentials, Google provider enabled, two hosted private SDK connections received the same event.
 - [x] Actual Google login and hosted two-tab chat verified: user confirmed “dùng tốt nhé” at the Exercise 3 URL on 2026-11-30.
 - [x] Native WebMCP capability checked: Chrome 158 current document API; native getTools/executeTool and logout cleanup passed with experimental web platform features enabled.
-- [ ] Submission screenshot capture delegated to user, with no generated evidence PDF.
+- [x] Submission screenshot capture delegated to user, with no generated evidence PDF.
 
 - A01: Inherited real replica-set, authenticated API, reducer and lifecycle tests passed; Exercise 3 uses its own database and ports.
 
@@ -132,3 +132,7 @@
 - Live service evidence: scripts/check-services.js passed against the user-configured Google/Pusher projects; actual Exercise 3 Google/two-tab check confirmed by user, distinct from isolated test identities.
 
 - B11: Final unit/integration, production build and Chrome suite passed, including native WebMCP approval/denial, 25-message socket stability, mobile/keyboard accessibility and Lighthouse accessibility gate.
+
+- Final measured evidence: 59 tests / 37 files, 16 Chrome checks and Lighthouse Accessibility 100/100. Native Chrome requires experimental features in this environment. Screenshot capture is delegated to the user.
+
+- B12: 59 tests, 16 Chrome checks and Lighthouse Accessibility 100/100 passed; actual hosted chat confirmed by user; native feature flag and delegated screenshots documented; protected exercises unchanged.

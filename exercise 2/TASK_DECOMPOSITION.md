@@ -13,7 +13,7 @@
 
 - [x] Initialize Express 5 backend.
 - [x] Configure MongoDB replica set.
-- [ ] Implement Message schema.
+- [x] Implement Message schema.
 - [ ] Implement Firebase token verification.
 - [ ] Implement authenticated message API.
 - [ ] Implement MongoDB Change Streams.
@@ -51,7 +51,7 @@
 
 - [x] B01: Initialize backend dependencies, lint/test tooling and environment contract.
 - [x] B02: Launch an isolated local MongoDB replica set and verify readiness.
-- [ ] B03: Define validated Message schema, DTO and stable document IDs.
+- [x] B03: Define validated Message schema, DTO and stable document IDs.
 - [ ] B04: Verify Firebase bearer tokens and derive trusted sender identity.
 - [ ] B05: Implement authenticated room-scoped message history API.
 - [ ] B06: Implement validated authenticated posting and unauthorized-write tests.
@@ -87,3 +87,5 @@
 - B01: Configuration validation passed; local secrets and replica-set data are ignored.
 
 - B02: Real installed MongoDB replica set elected a writable primary.
+
+- B03: Message validation, trimming and stable ID/date serialization passed.

@@ -71,7 +71,7 @@
 - [x] A05: Implement ReelCard media markup and semantic metadata.
 - [x] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
 - [x] A07: Add accessible playback, mute and motion controls.
-- [ ] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
+- [x] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
 - [ ] A09: Add native CSS telemetry marquee and reduced-motion support.
 - [ ] A10: Integrate live backend endorsements with pending/error states.
 - [ ] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
@@ -125,3 +125,5 @@
 - A06: Observer threshold, offscreen pause, late play resolution race and disconnect cleanup passed.
 
 - A07: Media mute changes, play/pause event state and native pressed controls verified.
+
+- A08: Production build passed with 100dvh-based viewport sizing, native y-mandatory snap and cover-fit media.

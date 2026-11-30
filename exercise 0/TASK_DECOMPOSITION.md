@@ -62,7 +62,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] B02: Add pure search/player/stage filtering selectors and tests.
 - [x] B03: Add pure pagination selectors and boundary tests.
 - [x] B04: Implement filter/page reducer actions and reset invariants.
-- [ ] B05: Add accessible evidence filter controls.
+- [x] B05: Add accessible evidence filter controls.
 - [ ] B06: Implement semantic EvidenceCard with stable IDs.
 - [ ] B07: Implement EvidenceGrid with render-derived state.
 - [ ] B08: Implement accessible pagination and page-size controls.
@@ -112,3 +112,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - B03: Slice bounds, partial pages, empty collections and invalid numeric input tests passed.
 
 - B04: Filter/page reducer tests passed for reset invariants, invalid payloads and immutable replay.
+
+- B05: Controlled inputs, pressed-button semantics and atomic page reset passed integration testing.

@@ -71,7 +71,7 @@
 - [x] A05: Implement private-channel Pusher client with token-based authorization.
 - [x] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
 - [x] A07: Implement accessible room navigation and responsive chat workspace.
-- [ ] A08: Implement stable-ID message rendering, room isolation and safe text output.
+- [x] A08: Implement stable-ID message rendering, room isolation and safe text output.
 - [ ] A09: Implement dispatch-only composer with pending/error handling.
 - [ ] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
 - [ ] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
@@ -121,3 +121,5 @@
 - A06: Hook tests passed: 25 updates create one client; switching rooms and unmount unbind, unsubscribe and disconnect.
 
 - A07: React production build and configuration tests passed; room menu and signed-in shell integrated.
+
+- A08: Safe text rendering passed: injected HTML stays literal text; message elements expose stable document IDs.

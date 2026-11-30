@@ -1,0 +1,5 @@
+import { useEffect,useRef } from 'react';
+export function MessageList({messages,user}){
+ const end=useRef(null);useEffect(()=>{end.current?.scrollIntoView?.({block:'nearest'});},[messages.length]);
+ return <div className="messages" role="log" aria-label="Tin nhắn trong phòng" aria-live="polite" aria-relevant="additions"><div className="conversation-start"><span>KHỞI ĐẦU CUỘC TRÒ CHUYỆN</span><p>Cùng trao đổi, cùng lắng nghe.</p></div>{messages.map(message=><article key={message._id} data-message-id={message._id} className={`message ${message.senderUid===user.uid?'own':''}`}><div className="avatar" aria-hidden="true">{message.senderName.slice(0,1).toLocaleUpperCase('vi')}</div><div className="message-content"><div className="message-meta"><strong>{message.senderName}</strong>{message.role==='moderator'&&<span className="role">Điều phối</span>}<time dateTime={message.createdAt}>{new Intl.DateTimeFormat('vi',{hour:'2-digit',minute:'2-digit'}).format(new Date(message.createdAt))}</time></div><p>{message.text}</p></div></article>)}<div ref={end}/></div>;
+}

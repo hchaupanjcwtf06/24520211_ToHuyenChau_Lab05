@@ -7,7 +7,7 @@
 - [x] Configure Firebase modular authentication.
 - [x] Implement pure chat reducer.
 - [x] Implement leak-free useRealtimeRoom hook.
-- [ ] Implement chat interface.
+- [x] Implement chat interface.
 
 ## Exercise 2.2
 
@@ -70,7 +70,7 @@
 - [x] A04: Implement authenticated abortable HTTP client and snapshot hydration.
 - [x] A05: Implement private-channel Pusher client with token-based authorization.
 - [x] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
-- [ ] A07: Implement accessible room navigation and responsive chat workspace.
+- [x] A07: Implement accessible room navigation and responsive chat workspace.
 - [ ] A08: Implement stable-ID message rendering, room isolation and safe text output.
 - [ ] A09: Implement dispatch-only composer with pending/error handling.
 - [ ] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
@@ -119,3 +119,5 @@
 - A05: Pusher custom authorization invokes authenticated HTTP and returns signed data.
 
 - A06: Hook tests passed: 25 updates create one client; switching rooms and unmount unbind, unsubscribe and disconnect.
+
+- A07: React production build and configuration tests passed; room menu and signed-in shell integrated.

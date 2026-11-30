@@ -65,7 +65,7 @@
 ## Exercise 1.1 — frontend incremental tasks
 
 - [x] A01: Prepare approved 60fps video assets and verify actual frame rate.
-- [ ] A02: Implement pure reel reducer and separate state/dispatch providers.
+- [x] A02: Implement pure reel reducer and separate state/dispatch providers.
 - [ ] A03: Add abortable API client with HTTP error handling.
 - [ ] A04: Add data-loading lifecycle, retry and request cancellation.
 - [ ] A05: Implement ReelCard media markup and semantic metadata.
@@ -113,3 +113,5 @@
 - B12: Shared API contracts, isolated database commands and real concurrency results documented; actual Mongoose seed failure audited.
 
 - A01: FFmpeg decoded all three MP4 files at 60fps with exactly 360 frames each; generated-demo provenance recorded.
+
+- A02: Deterministic immutable transitions, invalid IDs and non-regressing returned counters passed.

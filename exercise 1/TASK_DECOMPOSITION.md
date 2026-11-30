@@ -50,7 +50,7 @@
 ## Exercise 1.2 — backend incremental tasks
 
 - [x] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
-- [ ] B02: Validate environment configuration and document example variables.
+- [x] B02: Validate environment configuration and document example variables.
 - [ ] B03: Implement EvidenceReel schema with numeric counters and timestamps.
 - [ ] B04: Implement GET reels collection and detail routes.
 - [ ] B05: Implement atomic PATCH endorsement and API error handling.
@@ -89,3 +89,5 @@
 - [ ] Shared README/audit updated; screenshot capture delegated to user.
 
 - B01: Required stack imports verified; strict lint and initial production build pass.
+
+- B02: Configuration tests passed; local database uses isolated port 27018 and no credentials are invented.

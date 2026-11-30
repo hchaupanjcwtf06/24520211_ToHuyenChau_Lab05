@@ -16,8 +16,8 @@
 - [x] Implement Message schema.
 - [x] Implement Firebase token verification.
 - [x] Implement authenticated message API.
-- [ ] Implement MongoDB Change Streams.
-- [ ] Integrate Pusher broadcasting.
+- [x] Implement MongoDB Change Streams.
+- [x] Integrate Pusher broadcasting.
 
 ## Verification
 
@@ -56,7 +56,7 @@
 - [x] B05: Implement authenticated room-scoped message history API.
 - [x] B06: Implement validated authenticated posting and unauthorized-write tests.
 - [x] B07: Configure Pusher server SDK and private-channel authorization.
-- [ ] B08: Broadcast inserted messages from MongoDB Change Streams only.
+- [x] B08: Broadcast inserted messages from MongoDB Change Streams only.
 - [ ] B09: Add stream error recovery/resume and shutdown cleanup.
 - [ ] B10: Integrate startup, database, stream health and graceful shutdown.
 - [ ] B11: Verify real replica-set persistence, stream routing and auth boundaries.
@@ -97,3 +97,5 @@
 - B06: Real database API tests passed: 401, forged identity rejection, text limits, persistence and stable IDs.
 
 - B07: Private-channel authorization requires verified bearer identity and rejects unknown room names.
+
+- B08: Real MongoDB insert events reached only their matching private rooms; updates were excluded.

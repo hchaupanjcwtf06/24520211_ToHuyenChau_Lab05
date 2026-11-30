@@ -5,9 +5,9 @@
 - [x] Reuse Exercise 2 realtime architecture.
 - [x] Prepare evidence demonstration dataset.
 - [x] Implement searchEvidenceClips tool.
-- [ ] Register WebMCP read-only tool.
+- [x] Register WebMCP read-only tool.
 - [x] Implement browser feature detection.
-- [ ] Implement lifecycle cleanup.
+- [x] Implement lifecycle cleanup.
 
 ## Exercise 3.2
 
@@ -53,7 +53,7 @@
 - [x] A03: Implement validated, deterministic read-only evidence search.
 - [x] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
 - [x] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
-- [ ] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
+- [x] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
 - [ ] A07: Integrate stable React registration lifecycle and session-scoped tools.
 - [ ] A08: Add an accessible human evidence-search interface using the same query logic.
 - [ ] A09: Expose live tool availability and helpful unsupported-browser state.
@@ -92,3 +92,5 @@
 - A04: JSON schema, read-only annotations, structured input errors and cancellation passed.
 
 - A05: Feature detection covers current document API, legacy navigator API, unsupported and insecure contexts without global polyfills.
+
+- A06: Current registration aborts its signal; legacy teardown unregisters tools, including asynchronous completion and partial failure.

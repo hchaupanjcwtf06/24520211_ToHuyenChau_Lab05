@@ -160,7 +160,7 @@
 - [x] V01: Inspect the three original MOV files, record actual stream metadata and protect raw originals from Git.
 - [x] V02: Convert the first up-to-60 seconds of each source to browser-compatible portrait MP4, preserve honest FPS metadata, and verify decoded outputs.
 - [x] V03: Replace Exercise 1 feed media and migrate existing local records without resetting IDs or endorsement counters; do not invent clip identities or telemetry.
-- [ ] V04: Verify real browser playback, duration, seeking, scroll/pause, mobile layout and document actual source limitations; update shared README/audit and push.
+- [x] V04: Verify real browser playback, duration, seeking, scroll/pause, mobile layout and document actual source limitations; update shared README/audit and push.
 
 - Video plan: user authorized importing exactly the three files in root `video/`, taking 00:00–01:00 when longer than one minute. Preserve all original bytes. Source player/map/credit information is not yet supplied and must not be guessed.
 
@@ -169,3 +169,5 @@
 - V02 result: user-clip-01/02/03.mp4 are H.264/yuv420p + AAC, 576×1024 at native 30fps; durations 60/52.3/60 seconds and decoded frame counts 1800/1569/1800. Fit/pad preserves content instead of cropping. Source hashes unchanged. Active manifest records measured metadata; generated 60fps demos keep a separate demo manifest. User clarified any clip is acceptable for this demo; neutral Video 01/02/03 labels will avoid the old esports claims.
 
 - V03 result: neutral Video 01/02/03 fixtures use measured 30fps and null unknown player/map/recoil/sync. Client/schema/ticker render unknown values safely; the collection label derives actual FPS. Explicit migration updated the three local IDs, verified existing counters unchanged, and leaves unrelated records alone. Repeat-migration integration test passed; full lint, 43 tests in 19 files and production build passed.
+
+- V04 result: Chrome verified all three source URLs, exact durations/dimensions, seeking to second 40 and back, visible-only playback during scroll, byte-range HTTP 206 and no page/media errors. Mobile 390/320px axe and visual QA passed; source hashes unchanged. Shared README/audit explain the active 30fps set and retained 60fps demos. No evidence PDF generated.

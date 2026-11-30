@@ -182,9 +182,13 @@ For separate terminals, use the backend commands above and `npm.cmd run dev` for
 
 ### Media provenance
 
-The user approved generated demo videos. `public/media/` contains three short H.264/AAC MP4 files (540×960, 6 seconds). The checked generation script decodes every file, verifies **60fps and 360 actual video frames**, and writes `manifest.json`. These are procedural motion/target demonstrations with a quiet synthetic tone, not PUBG tournament or handcam recordings. Player/map associations and recoil/sync metadata are illustrative fixtures; no real ban history or telemetry evidence is asserted. The tone contains no speech.
+The active feed now uses the three MOV clips supplied by the user in ignored root `video/`, converted to local `public/media/user-clip-01/02/03.mp4`. They are **576×1024, H.264/yuv420p + AAC, native 30fps**, with durations **60 / 52.3 / 60 seconds**. The import takes at most 00:00–01:00, fits/pads into 9:16 without cropping content, preserves visible source watermarks and leaves original bytes unchanged. The active `manifest.json` records measured source/output metadata, decoded frame counts and source SHA-256 hashes; the server metadata copy is synchronized by the import command.
 
-To regenerate and reverify the assets, run `npm.cmd run media:generate`. The script uses the platform FFmpeg binary distributed by the installed npm package; no API key or external footage is required.
+These are general user-selected Reels demos, not Himass/TanVuu gameplay or measured recoil evidence. Unknown player/map/recoil/sync are null and display without invented values. Titles are Video 01/02/03; the collection FPS label derives actual metadata. The original source is 30fps, so this active sample set is not presented as meeting the PDF's native 60fps media criterion.
+
+The previously verified generated **60fps / 360-frame / 6-second** motion demos remain available as `demo-*.mp4`, with a separate `demo-manifest.json`. `npm.cmd run media:generate` regenerates those demo assets without overwriting the active user-media manifest.
+
+To re-import the same three local MOV files, run `npm.cmd run media:import` from `exercise 1`. Then run `node --env-file-if-exists=.env server/replace-media.js` against the intended local database to activate current metadata for the three known IDs. This explicit migration preserves endorsement counters and unrelated records. Normal seed remains insert-only. Raw source files stay ignored; processed web assets are committed.
 
 ### Exercise 1 verification
 
@@ -206,7 +210,7 @@ Browser tests start a separate real MongoDB instance on a temporary port and an 
 
 ### Exercise 1 submission screenshots · user capture
 
-1. Open the reels page and show the generated 60fps clip plus the playback and endorsement controls.
+1. Open the reels page and show the active user clip plus playback and endorsement controls. For the original 60fps demo verification, use the separately retained demo assets/manifest; the uploaded clips are 30fps.
 2. Scroll rapidly through the three reels. In DevTools, show that only the visible video's `paused` property is false; others are true.
 3. Show mobile layout, keyboard focus and the reduced-motion static ticker.
 4. Show the GET response and a PATCH response with the incremented numeric counter.
@@ -352,3 +356,12 @@ No evidence PDF is generated. Submission screenshot items are marked as delegate
 ### Exercise 1 desktop portrait follow-up
 
 Desktop reels now bind their width to the viewport-based frame height at **9:16**, so shorter laptop screens keep a phone-shaped video instead of a wide card. Frame height is clamped to 570–854px for usable controls; very short desktop windows can scroll the page. Mobile remains full-width with available viewport height below the header. Snap/cover and visible-only playback remain intact. Six desktop/mobile viewport checks, minimum control sizes, axe, lint and production build passed after the adjustment.
+
+
+### Exercise 1 user-video replacement verification
+
+- Original MOV files: 94.6s H.264 576×1026; 52.3s HEVC 576×1024; 68.266667s H.264 576×1012. All three are 30fps with AAC audio. Original hashes remain unchanged.
+- Processed videos decode as 1800 / 1569 / 1800 frames, with 60 / 52.3 / 60 seconds of video. Each is portrait 576×1024 H.264/AAC with fast-start metadata.
+- Local database migration retained the three stable IDs and existing endorsements. Integration tests verify repeated activation also preserves counters and unrelated records.
+- **43 tests in 19 files**, strict lint and production build passed. Actual Chrome loaded all three videos, verified duration/dimensions, played only the visible reel, sought to second 40 and back, and returned HTTP 206 for byte ranges. No page/media errors; 390/320px axe checks and screenshots passed.
+- The previous esports names, map labels and fabricated measurements are not attached to the new general clips. Credit/author names remain unspecified rather than guessed; visible watermarks are preserved.

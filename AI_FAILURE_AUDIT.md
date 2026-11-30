@@ -173,3 +173,11 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - User observed that the desktop reel looked square. The original grid independently chose up to 480px width while the frame height followed the viewport, so the 9:16 media source did not guarantee a 9:16 outer frame. Existing checks covered snap/cover but omitted aspect ratio.
 - Correction: derive desktop grid width from the same frame-height variable at 9:16; preserve the mobile viewport layout. Six viewport checks now confirm geometry, actual playback during scrolling, control sizes and axe; lint/build passed. Desktop/mobile QA captures were inspected.
 - The temporary axe harness initially used `browser.newPage()`, which prevents axe from opening its analysis page. Changed the harness to an explicit `browser.newContext()` and `context.newPage()`; all six accessibility checks passed afterward. No axe rule was disabled.
+
+
+## Exercise 1 user videos · manifest loading and metadata correction
+
+- The three supplied MOV sources are 30fps, not 60fps. Conversion preserves real 30fps and the first up-to-60 seconds; no duplicated-frame export is presented as native 60fps. General animation clips receive neutral titles and unknown esports metadata instead of retaining Himass/TanVuu/recoil claims.
+- Initial fixtures used `fs.readFileSync(new URL(..., import.meta.url))` to load media metadata. Four jsdom suites failed because Vite rewrote that URL to an HTTP asset URL. Replaced the filesystem dependency with a JSON module outside public/, synchronized by the import script. All 43 tests then passed; no tests were removed or weakened.
+- The temporary browser range-request check initially used a relative request URL without configuring baseURL. Updated that harness request to the absolute local URL; media playback/seek/mobile checks and HTTP 206 range verification passed.
+- Conversion verified actual decoded frames, codecs, dimensions, durations and original SHA-256 hashes. The explicit database migration updates only known media metadata and preserves endorsement counters; a real MongoDB regression test covers idempotent repetition and unrelated records.

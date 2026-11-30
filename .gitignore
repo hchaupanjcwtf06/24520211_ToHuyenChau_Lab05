@@ -16,3 +16,6 @@ coverage/
 /exercise 1/.local-data/
 /exercise 2/.local-data/
 /exercise 3/.local-data/
+
+# User-supplied raw videos stay local; publish only the processed web assets.
+/video/

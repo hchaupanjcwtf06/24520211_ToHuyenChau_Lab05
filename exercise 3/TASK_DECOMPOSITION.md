@@ -4,7 +4,7 @@
 
 - [x] Reuse Exercise 2 realtime architecture.
 - [x] Prepare evidence demonstration dataset.
-- [ ] Implement searchEvidenceClips tool.
+- [x] Implement searchEvidenceClips tool.
 - [ ] Register WebMCP read-only tool.
 - [ ] Implement browser feature detection.
 - [ ] Implement lifecycle cleanup.
@@ -51,7 +51,7 @@
 - [x] A01: Reuse the verified Exercise 2 application in an isolated Exercise 3 package.
 - [x] A02: Define immutable evidence fixtures with stable IDs and provenance.
 - [x] A03: Implement validated, deterministic read-only evidence search.
-- [ ] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
+- [x] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
 - [ ] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
 - [ ] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
 - [ ] A07: Integrate stable React registration lifecycle and session-scoped tools.
@@ -88,3 +88,5 @@
 - A02: Twelve approved demonstration records have unique stable IDs and frozen source objects.
 
 - A03: Player/map filtering, deterministic results, isolated copies, limits and malformed input rejection passed.
+
+- A04: JSON schema, read-only annotations, structured input errors and cancellation passed.

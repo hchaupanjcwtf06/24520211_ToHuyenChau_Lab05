@@ -72,7 +72,7 @@
 - [x] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
 - [x] A07: Add accessible playback, mute and motion controls.
 - [x] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
-- [ ] A09: Add native CSS telemetry marquee and reduced-motion support.
+- [x] A09: Add native CSS telemetry marquee and reduced-motion support.
 - [ ] A10: Integrate live backend endorsements with pending/error states.
 - [ ] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
 - [ ] A12: Finalize shared docs, task checklist and submission screenshot instructions.
@@ -127,3 +127,5 @@
 - A07: Media mute changes, play/pause event state and native pressed controls verified.
 
 - A08: Production build passed with 100dvh-based viewport sizing, native y-mandatory snap and cover-fit media.
+
+- A09: Native keyframe ticker and user pause implemented; reduced-motion CSS disables animation; build passed.

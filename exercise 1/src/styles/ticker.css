@@ -1,0 +1,8 @@
+.telemetry-ticker { position:absolute; left:0;right:0;bottom:0;height:58px; border-top:1px solid #3f5448; background:#0b1713ed; display:flex; align-items:center; gap:8px; padding:7px 14px; }
+.ticker-window { overflow:hidden; flex:1; min-width:0; }
+.ticker-track { display:flex; width:max-content; animation:marquee 18s linear infinite; font:9px ui-monospace,monospace; letter-spacing:1px; color:#d4ed86; }
+.ticker-track span { white-space:pre; padding-right:45px; }
+.telemetry-ticker button { font-size:9px; padding:6px 8px; flex-shrink:0; }
+.telemetry-ticker[data-paused='true'] .ticker-track { animation-play-state:paused; }
+@keyframes marquee { from {transform:translate3d(0,0,0);} to {transform:translate3d(-50%,0,0);} }
+@media(prefers-reduced-motion:reduce) { .ticker-track {animation:none;transform:none;} }

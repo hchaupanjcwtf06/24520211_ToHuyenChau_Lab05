@@ -22,7 +22,7 @@
 
 - [x] Integrate Firebase and realtime chat.
 - [ ] Verify Change Stream recovery.
-- [ ] Verify read-only tool execution.
+- [x] Verify read-only tool execution.
 - [ ] Verify rejected agent action.
 - [ ] Verify approved agent action.
 - [ ] Verify one WebSocket across 10 messages.
@@ -58,7 +58,7 @@
 - [x] A08: Add an accessible human evidence-search interface using the same query logic.
 - [x] A09: Expose live tool availability and helpful unsupported-browser state.
 - [x] A10: Verify search purity, limits, hostile inputs and registration failures.
-- [ ] A11: Verify browser search execution, cleanup and native capability honestly.
+- [x] A11: Verify browser search execution, cleanup and native capability honestly.
 - [ ] A12: Document read-only contracts, compatibility and observed corrections.
 
 ## Exercise 3.2 incremental tasks
@@ -80,7 +80,7 @@
 
 - [ ] Real configured Firebase/Pusher connectivity verified for Exercise 3.
 - [ ] Actual Google login and hosted two-tab chat verified in Exercise 3 (user or observed result).
-- [ ] Native WebMCP capability checked; native execution claimed only if browser supports it.
+- [x] Native WebMCP capability checked: Chrome 158 current document API; native getTools/executeTool and logout cleanup passed with experimental web platform features enabled.
 - [ ] Submission screenshot capture delegated to user, with no generated evidence PDF.
 
 - A01: Inherited real replica-set, authenticated API, reducer and lifecycle tests passed; Exercise 3 uses its own database and ports.
@@ -102,3 +102,5 @@
 - A09: Tool availability renders native readiness and an honest unsupported-browser alternative.
 
 - A10: Sliding-window rate limits, malformed input, cancellation, partial registration failure and read-only behavior passed.
+
+- A11: Actual Chrome 158 native getTools/executeTool returned matching search records; logout unregistered the tool; unsupported API retained human search.

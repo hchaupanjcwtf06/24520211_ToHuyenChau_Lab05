@@ -1,0 +1,12 @@
+const base = process.env.API_BASE || 'http://127.0.0.1:3002';
+const count = Number(process.argv[2] || 100);
+if (!Number.isInteger(count) || count < 1 || count > 500) throw new Error('Use 1–500 requests');
+const collection = await fetch(`${base}/api/v2/reels`);
+if (!collection.ok) throw new Error('Reels API is unavailable');
+const [reel] = await collection.json();
+if (!reel) throw new Error('Run the seed first');
+const responses = await Promise.all(Array.from({ length: count }, () => fetch(`${base}/api/v2/reels/${reel._id}/endorse`, { method: 'PATCH' })));
+if (responses.some(response => !response.ok)) throw new Error('At least one endorsement failed');
+const final = await (await fetch(`${base}/api/v2/reels/${reel._id}`)).json();
+console.info(JSON.stringify({ requests: count, before: reel.endorsements, after: final.endorsements, expected: reel.endorsements + count }, null, 2));
+if (final.endorsements !== reel.endorsements + count) throw new Error('Counter mismatch; also check for traffic from other clients');

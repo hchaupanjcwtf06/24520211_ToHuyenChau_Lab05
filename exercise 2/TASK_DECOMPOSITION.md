@@ -6,7 +6,7 @@
 - [x] Configure Pusher Channels.
 - [x] Configure Firebase modular authentication.
 - [x] Implement pure chat reducer.
-- [ ] Implement leak-free useRealtimeRoom hook.
+- [x] Implement leak-free useRealtimeRoom hook.
 - [ ] Implement chat interface.
 
 ## Exercise 2.2
@@ -69,7 +69,7 @@
 - [x] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
 - [x] A04: Implement authenticated abortable HTTP client and snapshot hydration.
 - [x] A05: Implement private-channel Pusher client with token-based authorization.
-- [ ] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
+- [x] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
 - [ ] A07: Implement accessible room navigation and responsive chat workspace.
 - [ ] A08: Implement stable-ID message rendering, room isolation and safe text output.
 - [ ] A09: Implement dispatch-only composer with pending/error handling.
@@ -117,3 +117,5 @@
 - A04: HTTP client sends fresh tokens, abort signals and text-only writes; 401 feedback passed.
 
 - A05: Pusher custom authorization invokes authenticated HTTP and returns signed data.
+
+- A06: Hook tests passed: 25 updates create one client; switching rooms and unmount unbind, unsubscribe and disconnect.

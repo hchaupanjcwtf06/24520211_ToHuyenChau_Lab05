@@ -127,3 +127,5 @@
 - A09: Composer preserves drafts on failed sends and prevents duplicate submission while pending.
 
 - A10: Regression tests passed: aborted stale snapshots cannot hydrate or clear current loading; Firebase listener failures settle the session.
+
+- B09: Real replica-set regression passed: first insert is replayed after failed Pusher publication using the initial post-batch resume token.

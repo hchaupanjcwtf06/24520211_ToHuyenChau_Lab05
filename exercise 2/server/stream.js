@@ -11,11 +11,12 @@ export async function startMessageStream({Message,pusher,retryMs=500,onError=()=
     if(event?.operationType==='insert'&&validRoom(event.fullDocument.roomId))await pusher.trigger(channelName(event.fullDocument.roomId),'chat-message',messageDTO(event.fullDocument));
     if(event?._id)resumeToken=event._id;
   }
-  async function connect(){cursor=openCursor();await deliver(await cursor.tryNext());status='ready';}
+  async function read(){const event=await cursor.tryNext();await deliver(event);if(!event&&cursor.resumeToken)resumeToken=cursor.resumeToken;}
+  async function connect(){cursor=openCursor();await read();status='ready';}
   try{await connect();}catch(error){await cursor?.close().catch(()=>{});throw error;}
   const finished=(async()=>{
     while(!stopped){
-      try{await deliver(await cursor.tryNext());if(!stopped)status='ready';}
+      try{await read();if(!stopped)status='ready';}
       catch(error){
         if(stopped)break;status='reconnecting';onError(error);
         await cursor.close().catch(()=>{});

@@ -17,3 +17,9 @@ it('broadcasts real inserted documents to their private rooms, never updates',as
     await Message.updateOne({_id:a._id},{$set:{text:'edited'}});await new Promise(r=>setTimeout(r,400));expect(trigger).toHaveBeenCalledTimes(2);expect(stream.health()).toBe('ready');
   }finally{await stream.close();}expect(stream.health()).toBe('closed');
 });
+it('replays the first real insert after a transient Pusher publication failure',async()=>{
+ let failed=false;const delivered=[];
+ const trigger=vi.fn(async(_channel,_event,message)=>{if(!failed){failed=true;throw new Error('Temporary Pusher outage');}delivered.push(message);});
+ const stream=await startMessageStream({Message,pusher:{trigger},retryMs:20});
+ try{const doc=await Message.create({roomId:'appeal',senderUid:'u',senderName:'User',role:'member',text:'must survive first failure'});await vi.waitFor(()=>expect(delivered.some(message=>message._id===String(doc._id))).toBe(true),{timeout:5000});expect(trigger).toHaveBeenCalledTimes(2);}finally{await stream.close();}
+});

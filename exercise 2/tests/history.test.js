@@ -1,0 +1,10 @@
+import { beforeAll,afterAll,expect,it } from 'vitest';
+import mongoose from 'mongoose';
+import request from 'supertest';
+import { replicaSet } from './helpers/mongo.js';
+import { messageModel } from '../server/message.js';
+import { createApp } from '../server/app.js';
+let rs,connection,Message,app;
+beforeAll(async()=>{rs=await replicaSet();connection=await mongoose.createConnection(rs.getUri()).asPromise();Message=messageModel(connection);await Message.init();app=createApp({Message,verifyToken:async token=>{if(token!=='good')throw new Error('Invalid');return {uid:'real-uid',name:'Chau'};},pusher:{authorizeChannel:(socket,channel)=>({auth:`${socket}:${channel}`})}});});
+afterAll(async()=>{await connection?.close();await rs?.stop();});
+it('authenticates and isolates history',async()=>{await Message.create({roomId:'appeal',senderUid:'u',senderName:'User',role:'member',text:'history'});expect((await request(app).get('/api/rooms/appeal/messages')).status).toBe(401);expect((await request(app).get('/api/rooms/appeal/messages').auth('good',{type:'bearer'})).body[0].text).toBe('history');expect((await request(app).get('/api/rooms/tactical/messages').auth('good',{type:'bearer'})).body).toEqual([]);});

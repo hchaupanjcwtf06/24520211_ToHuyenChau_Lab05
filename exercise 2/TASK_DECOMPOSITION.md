@@ -53,7 +53,7 @@
 - [x] B02: Launch an isolated local MongoDB replica set and verify readiness.
 - [x] B03: Define validated Message schema, DTO and stable document IDs.
 - [x] B04: Verify Firebase bearer tokens and derive trusted sender identity.
-- [ ] B05: Implement authenticated room-scoped message history API.
+- [x] B05: Implement authenticated room-scoped message history API.
 - [ ] B06: Implement validated authenticated posting and unauthorized-write tests.
 - [ ] B07: Configure Pusher server SDK and private-channel authorization.
 - [ ] B08: Broadcast inserted messages from MongoDB Change Streams only.
@@ -91,3 +91,5 @@
 - B03: Message validation, trimming and stable ID/date serialization passed.
 
 - B04: Missing, malformed and invalid tokens return 401; verified claims derive sender identity.
+
+- B05: Real replica-set history tests passed: authentication and room isolation.

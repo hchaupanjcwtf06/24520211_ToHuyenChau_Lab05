@@ -2,7 +2,7 @@
 
 ## Exercise 3.1
 
-- [ ] Reuse Exercise 2 realtime architecture.
+- [x] Reuse Exercise 2 realtime architecture.
 - [ ] Prepare evidence demonstration dataset.
 - [ ] Implement searchEvidenceClips tool.
 - [ ] Register WebMCP read-only tool.
@@ -20,7 +20,7 @@
 
 ## Sprint 3
 
-- [ ] Integrate Firebase and realtime chat.
+- [x] Integrate Firebase and realtime chat.
 - [ ] Verify Change Stream recovery.
 - [ ] Verify read-only tool execution.
 - [ ] Verify rejected agent action.
@@ -48,7 +48,7 @@
 
 ## Exercise 3.1 incremental tasks
 
-- [ ] A01: Reuse the verified Exercise 2 application in an isolated Exercise 3 package.
+- [x] A01: Reuse the verified Exercise 2 application in an isolated Exercise 3 package.
 - [ ] A02: Define immutable evidence fixtures with stable IDs and provenance.
 - [ ] A03: Implement validated, deterministic read-only evidence search.
 - [ ] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
@@ -82,3 +82,5 @@
 - [ ] Actual Google login and hosted two-tab chat verified in Exercise 3 (user or observed result).
 - [ ] Native WebMCP capability checked; native execution claimed only if browser supports it.
 - [ ] Submission screenshot capture delegated to user, with no generated evidence PDF.
+
+- A01: Inherited real replica-set, authenticated API, reducer and lifecycle tests passed; Exercise 3 uses its own database and ports.

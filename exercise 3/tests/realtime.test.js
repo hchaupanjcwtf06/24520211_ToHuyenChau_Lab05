@@ -1,0 +1,3 @@
+import { expect,it,vi } from 'vitest';
+import { createRealtime } from '../src/services/realtime.js';
+it('authorizes private subscriptions through authenticated HTTP',async()=>{let options;class Client{constructor(_key,value){options=value;}}const authorize=vi.fn().mockResolvedValue({auth:'signed'});createRealtime({key:'public',cluster:'ap1'},{authorize},Client)();const callback=vi.fn();options.channelAuthorization.customHandler({socketId:'1.2',channelName:'private-room-appeal'},callback);await vi.waitFor(()=>expect(callback).toHaveBeenCalledWith(null,{auth:'signed'}));expect(authorize).toHaveBeenCalledWith({socket_id:'1.2',channel_name:'private-room-appeal'});});

@@ -1,0 +1,4 @@
+import { expect,it,vi } from 'vitest';
+import { createApi } from '../src/services/api.js';
+it('sends fresh bearer tokens and abort signals without trusting client identity',async()=>{const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>[]});const getToken=vi.fn().mockResolvedValue('fresh');const api=createApi(getToken,fetcher),signal=new AbortController().signal;await api.history('appeal',signal);await api.send('appeal','hi');expect(fetcher.mock.calls[0][1]).toMatchObject({signal,headers:{Authorization:'Bearer fresh'}});expect(JSON.parse(fetcher.mock.calls[1][1].body)).toEqual({text:'hi'});expect(getToken).toHaveBeenCalledTimes(2);});
+it('provides clear expired-session feedback',async()=>{const api=createApi(async()=>'token',async()=>({ok:false,status:401,json:async()=>({})}));await expect(api.history('appeal')).rejects.toThrow('hết hạn');});

@@ -1,0 +1,7 @@
+import { memo,useState } from 'react';
+import { useChatDispatch,useServices } from '../state/contexts.js';
+export const Composer=memo(function Composer({roomId,disabled=false}){
+ const dispatch=useChatDispatch(),{api}=useServices();const [text,setText]=useState(''),[pending,setPending]=useState(false),[error,setError]=useState(null);
+ async function send(event){event.preventDefault();if(pending||!text.trim()||disabled)return;setPending(true);setError(null);try{const message=await api.send(roomId,text.trim());dispatch({type:'message/received',roomId,messages:[message]});setText('');}catch(reason){setError(reason.message);}finally{setPending(false);}}
+ return <form className="composer" onSubmit={send}><label htmlFor="message-text">Tin nhắn của bạn</label><div className="compose-row"><textarea id="message-text" placeholder="Viết điều bạn muốn chia sẻ…" value={text} maxLength={2000} rows={2} disabled={disabled||pending} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send(e);}}}/><button className="send" type="submit" disabled={disabled||pending||!text.trim()}>{pending?'Đang gửi…':'Gửi tin'} <span aria-hidden="true">↗</span></button></div><div className="compose-help"><span>Enter để gửi · Shift + Enter để xuống dòng</span><span>{text.length}/2000</span></div>{error&&<p className="error" role="alert">{error}</p>}</form>;
+});

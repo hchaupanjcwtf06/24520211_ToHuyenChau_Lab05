@@ -1,0 +1,4 @@
+export function createApi(getToken,fetcher=fetch){
+ async function request(path,{signal,body}={}){const token=await getToken();const response=await fetcher(`/api${path}`,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,...(body?{'Content-Type':'application/json'}:{})},signal,...(body?{body:JSON.stringify(body)}:{})});let value;try{value=await response.json();}catch(error){throw new Error('Máy chủ trả về dữ liệu không hợp lệ.',{cause:error});}if(!response.ok)throw new Error(response.status===401?'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.':value.error||'Không thể kết nối máy chủ.');return value;}
+ return {history:(roomId,signal)=>request(`/rooms/${encodeURIComponent(roomId)}/messages`,{signal}),send:(roomId,text)=>request(`/rooms/${encodeURIComponent(roomId)}/messages`,{body:{text}}),authorize:params=>request('/pusher/auth',{body:params})};
+}

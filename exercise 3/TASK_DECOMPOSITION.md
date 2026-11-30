@@ -54,7 +54,7 @@
 - [x] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
 - [x] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
 - [x] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
-- [ ] A07: Integrate stable React registration lifecycle and session-scoped tools.
+- [x] A07: Integrate stable React registration lifecycle and session-scoped tools.
 - [ ] A08: Add an accessible human evidence-search interface using the same query logic.
 - [ ] A09: Expose live tool availability and helpful unsupported-browser state.
 - [ ] A10: Verify search purity, limits, hostile inputs and registration failures.
@@ -94,3 +94,5 @@
 - A05: Feature detection covers current document API, legacy navigator API, unsupported and insecure contexts without global polyfills.
 
 - A06: Current registration aborts its signal; legacy teardown unregisters tools, including asynchronous completion and partial failure.
+
+- A07: React lifecycle test passed: rerenders keep one registration and unmount aborts it.

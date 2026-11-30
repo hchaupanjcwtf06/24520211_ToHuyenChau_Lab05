@@ -50,7 +50,7 @@
 
 - [x] A01: Reuse the verified Exercise 2 application in an isolated Exercise 3 package.
 - [x] A02: Define immutable evidence fixtures with stable IDs and provenance.
-- [ ] A03: Implement validated, deterministic read-only evidence search.
+- [x] A03: Implement validated, deterministic read-only evidence search.
 - [ ] A04: Define searchEvidenceClips JSON Schema and read-only metadata.
 - [ ] A05: Detect current and legacy native WebMCP capabilities without polyfilling globals.
 - [ ] A06: Register tools with cleanup for current AbortSignal and legacy unregisterTool.
@@ -86,3 +86,5 @@
 - A01: Inherited real replica-set, authenticated API, reducer and lifecycle tests passed; Exercise 3 uses its own database and ports.
 
 - A02: Twelve approved demonstration records have unique stable IDs and frozen source objects.
+
+- A03: Player/map filtering, deterministic results, isolated copies, limits and malformed input rejection passed.

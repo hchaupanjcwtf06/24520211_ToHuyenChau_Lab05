@@ -1,0 +1,89 @@
+# Exercise 1 - 60FPS Reels and Atomic Endorsements
+
+## Objectives
+
+- Implement vertical video reels.
+- Implement IntersectionObserver playback lifecycle.
+- Build Express 5 and Mongoose 8 REST API.
+- Prevent race conditions using atomic $inc.
+
+## Exercise 1.1
+
+- [ ] Initialize React frontend.
+- [ ] Prepare sample 60fps videos.
+- [ ] Implement ReelCard and IntersectionObserver.
+- [ ] Implement scroll-snap and CSS marquee.
+- [ ] Implement accessible playback controls.
+
+## Exercise 1.2
+
+- [ ] Initialize Express 5 backend.
+- [ ] Configure MongoDB connection.
+- [ ] Implement EvidenceReel schema.
+- [ ] Implement GET and PATCH endpoints.
+- [ ] Seed demonstration data.
+
+## Sprint 2
+
+- [ ] Integrate frontend and backend.
+- [ ] Verify offscreen video auto-pause.
+- [ ] Test concurrent endorsement requests.
+- [ ] Run lint and production build.
+- [ ] Capture verification screenshots.
+- [ ] Update shared README and AI audit.
+
+## Progress Log
+
+- Created Exercise 1 task decomposition before implementation.
+
+## Execution contract
+
+- Scope: PDF Exercise 1.1, Exercise 1.2 and Sprint 2 (pages 10–12, 23–24).
+- Continue in the existing `exercise 1/` directory and shared GitHub repository.
+- Never modify or track the read-only Lab04 reference; preserve completed Exercise 0.
+- Keep one root README and AI_FAILURE_AUDIT for the repository.
+- More than 10 meaningful commits per subexercise; update this plan in every implementation commit and push each completed task.
+- User captures submission screenshots; no evidence PDF is required.
+- Video source: awaiting user choice between generated 60fps demo clips and user-supplied footage.
+- MongoDB executable found locally; use a separate project-local development/test database, without inventing credentials or touching existing databases.
+
+## Exercise 1.2 — backend incremental tasks
+
+- [ ] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
+- [ ] B02: Validate environment configuration and document example variables.
+- [ ] B03: Implement EvidenceReel schema with numeric counters and timestamps.
+- [ ] B04: Implement GET reels collection and detail routes.
+- [ ] B05: Implement atomic PATCH endorsement and API error handling.
+- [ ] B06: Add MongoDB connection/startup/shutdown lifecycle.
+- [ ] B07: Add non-destructive seed command and deterministic fixture records.
+- [ ] B08: Add isolated local MongoDB development launcher.
+- [ ] B09: Test schema validation and GET routes against real MongoDB.
+- [ ] B10: Stress-test simultaneous endorsement requests against real MongoDB.
+- [ ] B11: Verify validation, missing IDs and API error responses.
+- [ ] B12: Document verified backend commands, contracts and failure audit.
+
+## Exercise 1.1 — frontend incremental tasks
+
+- [ ] A01: Prepare approved 60fps video assets and verify actual frame rate.
+- [ ] A02: Implement pure reel reducer and separate state/dispatch providers.
+- [ ] A03: Add abortable API client with HTTP error handling.
+- [ ] A04: Add data-loading lifecycle, retry and request cancellation.
+- [ ] A05: Implement ReelCard media markup and semantic metadata.
+- [ ] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
+- [ ] A07: Add accessible playback, mute and motion controls.
+- [ ] A08: Implement 100dvh vertical scroll-snap and object-fit cover.
+- [ ] A09: Add native CSS telemetry marquee and reduced-motion support.
+- [ ] A10: Integrate live backend endorsements with pending/error states.
+- [ ] A11: Verify browser playback, rapid scrolling, keyboard and responsive behavior.
+- [ ] A12: Finalize shared docs, task checklist and submission screenshot instructions.
+
+## Final acceptance
+
+- [ ] More than 10 implementation commits for each 1.1 and 1.2, all pushed.
+- [ ] React 19 frontend and Express 5 / Mongoose 8 backend operate together.
+- [ ] Real video files verified at 60fps; no claim of real PUBG footage for generated demos.
+- [ ] Offscreen videos pause; observer and fetch cleanup verified.
+- [ ] Real MongoDB stress test proves no lost endorsement updates.
+- [ ] Strict lint, tests and production build pass.
+- [ ] Lab04 unchanged/untracked and Exercise 0 preserved.
+- [ ] Shared README/audit updated; screenshot capture delegated to user.

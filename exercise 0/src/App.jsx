@@ -1,6 +1,7 @@
 import { AppProvider } from './context/AppProvider.jsx';
 import { useAppDispatch, useAppState } from './context/useAppContext.js';
 import { ThemeToggle } from './components/ThemeToggle.jsx';
+import { EvidenceArchive } from './components/EvidenceArchive.jsx';
 import { actionTypes } from './state/initialState.js';
 import './styles/app.css';
 
@@ -62,7 +63,7 @@ function Workspace() {
               <p className="eyebrow">Tư liệu cộng đồng / Himass & TanVuu</p>
               <h1 id="archive-title">Kho tư liệu<span className="title-dot">.</span></h1>
               <p className="page-description">Tập hợp góc nhìn. Kết nối bằng chứng.</p>
-              <div className="archive-placeholder">Danh sách hồ sơ đang được chuẩn bị.</div>
+              <EvidenceArchive />
             </section>
           ) : <Guide />}
         </main>

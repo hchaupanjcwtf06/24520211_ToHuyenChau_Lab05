@@ -11,7 +11,7 @@
 
 ## Exercise 2.2
 
-- [ ] Initialize Express 5 backend.
+- [x] Initialize Express 5 backend.
 - [ ] Configure MongoDB replica set.
 - [ ] Implement Message schema.
 - [ ] Implement Firebase token verification.
@@ -44,12 +44,12 @@
 - Use the strictest PDF socket requirement: one connection per mounted authenticated chat across 20+ messages; room changes fully tear down the old client.
 - Use real MongoDB replica-set Change Streams in integration tests.
 - Do not fabricate Pusher/Firebase credentials or claim live Google/Pusher verification from mocks. Local test doubles must be explicitly identified in documentation.
-- User supplies real service configuration in ignored local files. Awaiting confirmation about existing Pusher/Firebase projects.
+- User confirmed both service projects exist and will fill the ignored local `.env`. Real service verification remains pending until configuration and sign-in are available.
 - User captures submission screenshots; no evidence PDF.
 
 ## Exercise 2.2 — incremental tasks
 
-- [ ] B01: Initialize backend dependencies, lint/test tooling and environment contract.
+- [x] B01: Initialize backend dependencies, lint/test tooling and environment contract.
 - [ ] B02: Launch an isolated local MongoDB replica set and verify readiness.
 - [ ] B03: Define validated Message schema, DTO and stable document IDs.
 - [ ] B04: Verify Firebase bearer tokens and derive trusted sender identity.
@@ -83,3 +83,5 @@
 - [ ] User-provided Firebase web/admin configuration is present locally.
 - [ ] Actual Google popup sign-in verified with the user's project.
 - [ ] Hosted Pusher delivery verified across authenticated browser tabs.
+
+- B01: Configuration validation passed; local secrets and replica-set data are ignored.

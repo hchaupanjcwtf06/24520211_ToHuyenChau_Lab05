@@ -57,7 +57,7 @@
 - [x] B06: Add MongoDB connection/startup/shutdown lifecycle.
 - [x] B07: Add non-destructive seed command and deterministic fixture records.
 - [x] B08: Add isolated local MongoDB development launcher.
-- [ ] B09: Test schema validation and GET routes against real MongoDB.
+- [x] B09: Test schema validation and GET routes against real MongoDB.
 - [ ] B10: Stress-test simultaneous endorsement requests against real MongoDB.
 - [ ] B11: Verify validation, missing IDs and API error responses.
 - [ ] B12: Document verified backend commands, contracts and failure audit.
@@ -103,3 +103,5 @@
 - B07: Seed contract tests passed: only setOnInsert upserts of approved fixtures; existing endorsements preserved.
 
 - B08: Real launcher test passed: loopback bind, successful ping, project-only database path and cleanup.
+
+- B09: Real MongoDB GET/schema/seed tests passed after passing a mutable copy to Mongoose, which decorates upserts with its version key.

@@ -10,5 +10,6 @@ describe('non-destructive seed', () => {
       expect(updateOne).toHaveBeenCalledWith({ _id: record._id }, { $setOnInsert: record }, { upsert: true, runValidators: true });
       expect(record).not.toHaveProperty('endorsements');
     }
+    expect(updateOne.mock.calls[0][1].$setOnInsert).not.toBe(reelFixtures[0]);
   });
 });

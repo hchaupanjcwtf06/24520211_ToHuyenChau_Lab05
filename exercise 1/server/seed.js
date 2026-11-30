@@ -6,7 +6,7 @@ import { loadConfig } from './config.js';
 
 export async function seedReels(Reel = EvidenceReel) {
   for (const record of reelFixtures) {
-    await Reel.updateOne({ _id: record._id }, { $setOnInsert: record }, { upsert: true, runValidators: true });
+    await Reel.updateOne({ _id: record._id }, { $setOnInsert: { ...record } }, { upsert: true, runValidators: true });
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

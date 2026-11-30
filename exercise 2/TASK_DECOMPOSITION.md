@@ -55,7 +55,7 @@
 - [x] B04: Verify Firebase bearer tokens and derive trusted sender identity.
 - [x] B05: Implement authenticated room-scoped message history API.
 - [x] B06: Implement validated authenticated posting and unauthorized-write tests.
-- [ ] B07: Configure Pusher server SDK and private-channel authorization.
+- [x] B07: Configure Pusher server SDK and private-channel authorization.
 - [ ] B08: Broadcast inserted messages from MongoDB Change Streams only.
 - [ ] B09: Add stream error recovery/resume and shutdown cleanup.
 - [ ] B10: Integrate startup, database, stream health and graceful shutdown.
@@ -95,3 +95,5 @@
 - B05: Real replica-set history tests passed: authentication and room isolation.
 
 - B06: Real database API tests passed: 401, forged identity rejection, text limits, persistence and stable IDs.
+
+- B07: Private-channel authorization requires verified bearer identity and rejects unknown room names.

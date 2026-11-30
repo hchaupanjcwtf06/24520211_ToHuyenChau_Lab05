@@ -67,7 +67,7 @@
 - [x] A01: Prepare approved 60fps video assets and verify actual frame rate.
 - [x] A02: Implement pure reel reducer and separate state/dispatch providers.
 - [x] A03: Add abortable API client with HTTP error handling.
-- [ ] A04: Add data-loading lifecycle, retry and request cancellation.
+- [x] A04: Add data-loading lifecycle, retry and request cancellation.
 - [ ] A05: Implement ReelCard media markup and semantic metadata.
 - [ ] A06: Implement 0.75 IntersectionObserver autoplay/pause lifecycle and cleanup.
 - [ ] A07: Add accessible playback, mute and motion controls.
@@ -117,3 +117,5 @@
 - A02: Deterministic immutable transitions, invalid IDs and non-regressing returned counters passed.
 
 - A03: AbortSignal forwarding, invalid responses and single-attempt mutation errors verified.
+
+- A04: Validated loading and unresolved-request cancellation passed.

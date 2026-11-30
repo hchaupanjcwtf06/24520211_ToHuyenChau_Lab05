@@ -123,3 +123,21 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - An intermediate GET-only API snapshot retained an unused Pusher argument; strict lint caught it before commit. Removed it until the private authorization route was introduced.
 - Stream startup cleanup now closes a cursor when initial watch initialization fails. Regression tests cover initialization failure, resume-token recovery and failed publication replay.
 - Real Google popup and hosted Pusher checks must remain pending until the user's Firebase Admin JSON and interactive sign-in are available. Mock token tests do not establish actual Google authentication.
+
+
+## Exercise 2 · snapshot and stream recovery corrections
+
+- Reconnect snapshot handlers initially referenced the mutable latest AbortController. An older transport response could finish after replacement and clear the new loading state. Capture the controller per request and ignore aborted results. A deferred-response regression test confirms the older snapshot is ignored.
+- Review identified a first-publication recovery gap: before any successful insert there was no saved resume token. Capture the initial post-batch token after an empty watch batch, then advance only after successful delivery/empty batches. A real MongoDB test fails the first Pusher call and verifies the same insert is delivered after reopening the stream.
+
+## Exercise 2 · accessibility findings and corrections
+
+- Initial Chrome/axe checks reported insufficient contrast on message times (3.91:1) and footer text (4.32:1). Darkened the affected text colors; no axe rules disabled.
+- A desktop conversation with 25 messages exposed `scrollable-region-focusable`. Added `tabIndex={0}` to the labeled message log, allowing keyboard users to scroll the conversation. Final desktop and mobile checks passed.
+
+## Exercise 2 · final evidence boundaries
+
+- Final verification: 30 unit/integration tests in 19 files, 6 Chrome acceptance checks, strict lint and production build passed.
+- Browser acceptance uses real local WebSockets/Pusher SDKs/replica-set Change Streams with an isolated broker and injected identity fixture. It does not claim to automate Google account selection.
+- Google accepted the user's Admin credential; provider status changed from HTTP 404 to enabled after the user configured it. Two SDK clients received a real hosted Pusher private event. The user separately signed in with Google and confirmed real two-tab chat works. No credentials, access tokens or service-account JSON were printed or committed.
+- All 654 Lab04 path/hash pairs remain unchanged. Exercise 0/1 have no changes; Exercise 3 remains untouched/untracked. Submission screenshot capture is assigned to the user, and no evidence PDF was created.

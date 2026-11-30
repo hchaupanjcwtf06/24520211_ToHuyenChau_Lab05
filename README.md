@@ -231,3 +231,43 @@ API: authenticated `GET/POST /api/rooms/:roomId/messages`, authenticated private
 Backend tests use a real installed MongoDB replica set on temporary ports. Token claims and Pusher delivery are injected doubles in API/stream unit tests, explicitly distinct from live Google/hosted Pusher verification. Run `npm.cmd run check`; browser acceptance instructions/results follow below when verified.
 
 References: [Firebase Admin ID-token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [Pusher connection lifecycle](https://pusher.com/docs/channels/using_channels/connection/), [Mongoose Change Streams](https://mongoosejs.com/docs/8.x/docs/change-streams.html).
+
+
+### Exercise 2 verification and architecture
+
+| Check | Result / evidence boundary |
+| --- | --- |
+| Strict lint / production build | Passed |
+| Unit and integration tests | 30 passed in 19 files; actual local MongoDB replica sets |
+| Chrome acceptance | 6 passed: 25-message two-tab delivery, one active socket per tab, room isolation, reconnect/history deduplication, logout cleanup, 401, 1440/390/320px layout and axe checks |
+| Real Firebase configuration | Admin credential accepted by Google OAuth; Google sign-in provider enabled |
+| Hosted Pusher | Two real private SDK connections received the same event using the user's app; no chat records created by connectivity script |
+| Actual Google popup + two-tab hosted chat | User performed this check in the real app and confirmed “ok rồi dùng tốt” on 2026-11-30 |
+| Protected reference | 654 Lab04 path/hash pairs unchanged; no Lab04 file, local secret or Admin JSON tracked; Exercise 0/1 unchanged |
+
+The browser suite uses real Pusher client/server SDKs, real local WebSockets and real MongoDB Change Streams, with an explicitly isolated protocol broker and identity fixture. Those tests do not substitute for Google popup/hosted-service verification; the real-service and user-confirmed checks are listed separately above. Test entry/identity code exists under `tests/browser` and is injected only by the test Vite server, never by the production entry. No fake sign-in bypass is available in the application.
+
+`useRealtimeRoom` depends only on `[roomId, dispatch]`; message updates do not recreate the socket. Teardown unbinds the channel and connection listeners, unsubscribes the room, aborts history requests, and disconnects the client. Re-subscription reconciles the latest 100 messages after reconnect. The pure reducer merges snapshot/live/POST responses by stable `_id`, preserves source data and computes ordering without duplicate messages. The memoized composer consumes dispatch/services contexts only, keeps its own draft, prevents pending duplicate sends and retains the draft after errors. Message text uses React escaping. The scrolling message log is keyboard-focusable; reduced-motion uses immediate scrolling.
+
+The server checkpoints the initial MongoDB post-batch resume token before the first insert. A real replica-set regression test confirms the first message is replayed when its initial Pusher publication fails. Checkpoints advance only after successful delivery (or an empty batch), allowing at-least-once replay without silent loss from transient publication failure.
+
+From `exercise 2`:
+
+```powershell
+npm.cmd run check
+npm.cmd run test:browser
+node --env-file=.env scripts/check-services.js
+```
+
+The connectivity script uses your configured Google/Pusher services, prints statuses only, opens two temporary private SDK connections and closes them afterward. Browser tests use temporary replica-set data and do not reset your development collection. Automated axe checks do not establish a complete manual accessibility audit.
+
+### Exercise 2 submission screenshots · user capture
+
+1. Show Google sign-in and the signed-in Common Room interface at **http://127.0.0.1:5175/**.
+2. Open two authenticated tabs in the same room, send messages and show delivery in both tabs. Switch one tab to the other room and show isolation.
+3. In DevTools Network → WS, preserve the log and show one active Pusher connection while sending 20+ messages. Switch rooms and show the previous connection is closed.
+4. Show the replica-set Change Stream insert pipeline, matching room broadcast and a persisted Message document. Hide local credentials.
+5. Show a request without a bearer token returning 401, and the 390px layout/keyboard-focusable message log.
+6. Show the completed task plan and incremental Git log. Submission captures are delegated to the user as requested; no evidence PDF is generated.
+
+Exercise 2 contributes **26 commits**: its initial plan, 13 backend commits (including the first-publication recovery correction) and 12 frontend commits. Each completed task includes its own task-plan update and push; the final documentation commit does not retroactively mark earlier implementation tasks. The repo has 76 commits after Exercise 2.

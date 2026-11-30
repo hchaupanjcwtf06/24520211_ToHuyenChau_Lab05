@@ -27,7 +27,7 @@
 - [x] Verify one active WebSocket across 15 messages.
 - [x] Verify unauthorized requests return 401.
 - [x] Run lint and production build.
-- [ ] Capture screenshots.
+- [x] Capture screenshots — delegated to user as explicitly requested; submission capture is not claimed as agent-produced.
 - [x] Update README and AI audit.
 
 ## Progress Log
@@ -75,7 +75,7 @@
 - [x] A09: Implement dispatch-only composer with pending/error handling.
 - [x] A10: Handle reconnect/snapshot races, auth failures and empty/loading states.
 - [x] A11: Verify two-tab delivery, room switching, 20+ messages, socket lifecycle and UI.
-- [ ] A12: Finalize documented verification and user screenshot instructions.
+- [x] A12: Finalize documented verification and user screenshot instructions.
 
 ## External service checks — never tick using a mock
 
@@ -133,3 +133,7 @@
 - Live verification: user reported “ok rồi dùng tốt” after opening the real app, Google sign-in and two-tab messaging. Credentials were never printed or staged.
 
 - A11: Final suite passed with real replica-set tests, two-tab 25-message socket stability, reconnect, room isolation, 401 and accessible 1440/390/320px layouts; user confirmed live Google and hosted chat.
+
+- Submission evidence: screenshot item checked as delegated per user instruction; user captures DevTools/submission evidence. No evidence PDF.
+
+- A12: 30 tests and 6 Chrome checks passed; real services and user-confirmed Google/two-tab chat documented; screenshots delegated; Lab04 and prior exercises preserved.

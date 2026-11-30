@@ -46,7 +46,7 @@ function Workspace() {
     <div className="workspace">
       <a className="skip-link" href="#main-content">Chuyển đến nội dung</a>
       <aside className="sidebar">
-        <a className="brand" href="./" aria-label="Evidence Archive · Trang chủ">
+        <a className="brand" href="./">
           <span className="brand-mark" aria-hidden="true">E<span>↗</span></span>
           <span>Evidence<span className="brand-subtitle">ARCHIVE / 05</span></span>
         </a>

@@ -68,7 +68,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] B08: Implement accessible pagination and page-size controls.
 - [x] B09: Implement empty results and reset flow.
 - [x] B10: Add responsive container-query layouts and 44px targets.
-- [ ] B11: Verify integrated filter/pagination and render isolation in a browser.
+- [x] B11: Verify integrated filter/pagination and render isolation in a browser.
 - [ ] B12: Document Exercise 0.2 acceptance results and manual evidence steps.
 
 ## Final verification
@@ -124,3 +124,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - B09: Zero-result announcement, disabled boundaries and reset preserving page size passed integration testing.
 
 - B10: Five Chrome checks passed at 1440/1024/390/320px and an independently resized container; desktop/mobile screenshots visually inspected.
+
+- B11: Chrome workflow, keyboard and reduced-motion checks passed; five axe checks passed; all 55 unit/integration tests, strict lint and build passed. Fixed the observed brand-label mismatch.

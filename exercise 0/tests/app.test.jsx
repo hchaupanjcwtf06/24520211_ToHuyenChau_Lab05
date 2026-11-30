@@ -7,6 +7,7 @@ describe('Exercise 0 entry point', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Kho tư liệu.' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Evidence.*ARCHIVE \/ 05/i })).toHaveAttribute('href', './');
   });
 
   it('switches workspace views through reducer actions', () => {

@@ -32,6 +32,11 @@ describe('dispatch-only render isolation', () => {
     render(<App />);
     const count = log.mock.calls.length;
     expect(count).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Trang 2', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Himass', exact: true }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Vòng đấu' }), { target: { value: 'finals' } });
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'erangel' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Hồ sơ mỗi trang' }), { target: { value: '3' } });
     fireEvent.click(screen.getByRole('button', { name: /Hướng dẫn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Kho tư liệu/ }));
     expect(log).toHaveBeenCalledTimes(count);

@@ -42,3 +42,33 @@ Each entry includes the task/prompt context, broken output or command, observed 
 ## Exercise 0.1 application audit
 
 No broken React reducer/context snippet has been observed so far. The pure reducer, split contexts, theme cleanup, guarded hooks and Profiler isolation tests passed. This statement records observed results; it does not invent a hallucination for the audit rubric.
+
+## TEST-01 · Exact text locator included a decorative arrow
+
+- Context: browser acceptance test for opening a card disclosure after filtering.
+- Broken test: `page.getByText('Thông tin hồ sơ', { exact: true }).click()`.
+- Observed: Playwright timed out after 30 seconds; the separate keyboard disclosure test passed.
+- Cause: exact text matching also includes the summary's decorative arrow text, even though it is hidden from assistive technology with `aria-hidden`.
+- Correction: target the native `summary` element when there is exactly one filtered card: `page.locator('summary').click()`.
+- Verification: the corrected full workflow, keyboard and reduced-motion browser tests passed. Application disclosure behavior was not changed to satisfy an incorrect test locator.
+
+## SETUP-04 · npm.cmd argument forwarding on Windows
+
+- Context: request QA captures for a subset of responsive tests.
+- Failed command: a regex argument containing a pipe reached the child Windows command processor as a pipeline; `390px` was interpreted as a command.
+- Cause: npm.cmd's nested command-line argument forwarding did not preserve this shell-sensitive regex as intended.
+- Correction: run the small responsive suite without that regex argument.
+- Verification: all five responsive checks passed, and temporary screenshots were visually inspected. No production command uses the failed pattern.
+
+## Toolchain maintenance
+
+The initial ESLint 9 install warned that the major version was out of support. Updated ESLint and `@eslint/js` to the current supported major (10) before final verification. The lockfile records exact installed versions.
+
+## APP-01 · Brand accessible name omitted visible edition text
+
+- Context/prompt: implement the responsive Evidence Archive shell with accessible navigation.
+- Broken snippet: `<a className="brand" href="./" aria-label="Evidence Archive · Trang chủ">…ARCHIVE / 05…</a>`.
+- Observed: axe reported `label-content-name-mismatch` (WCAG 2.5.3) in desktop/mobile and dark/light modes.
+- Root cause: the explicit ARIA name replaced native visible text but omitted the visible `/ 05` edition, affecting speech-control label matching.
+- Corrected diff: remove the unnecessary `aria-label`; let the complete visible link text provide its accessible name. Add a component regression assertion for that visible name.
+- Verification: all five accessibility checks passed after the fix (desktop/mobile, dark/light, empty results and guide); all 55 unit/integration tests and strict lint passed. No axe rule is disabled or excluded.

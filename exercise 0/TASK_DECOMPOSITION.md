@@ -67,7 +67,7 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] B07: Implement EvidenceGrid with render-derived state.
 - [x] B08: Implement accessible pagination and page-size controls.
 - [x] B09: Implement empty results and reset flow.
-- [ ] B10: Add responsive container-query layouts and 44px targets.
+- [x] B10: Add responsive container-query layouts and 44px targets.
 - [ ] B11: Verify integrated filter/pagination and render isolation in a browser.
 - [ ] B12: Document Exercise 0.2 acceptance results and manual evidence steps.
 
@@ -122,3 +122,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - B08: Navigation boundaries, selected page, page-size reset and player-filter reset passed full archive integration tests.
 
 - B09: Zero-result announcement, disabled boundaries and reset preserving page size passed integration testing.
+
+- B10: Five Chrome checks passed at 1440/1024/390/320px and an independently resized container; desktop/mobile screenshots visually inspected.

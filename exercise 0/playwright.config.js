@@ -8,9 +8,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:5173',
     headless: true,
-    launchOptions: {
-      channel: 'chrome',
-    },
+    channel: 'chrome',
     screenshot: 'off',
     trace: 'retain-on-failure',
   },

@@ -67,7 +67,7 @@
 - [x] A01: Initialize React 19 client and validated public configuration.
 - [x] A02: Implement pure room/message reducer and split state/dispatch contexts.
 - [x] A03: Implement modular Firebase Google sign-in/session/sign-out lifecycle.
-- [ ] A04: Implement authenticated abortable HTTP client and snapshot hydration.
+- [x] A04: Implement authenticated abortable HTTP client and snapshot hydration.
 - [ ] A05: Implement private-channel Pusher client with token-based authorization.
 - [ ] A06: Implement useRealtimeRoom with stable dependencies and complete teardown.
 - [ ] A07: Implement accessible room navigation and responsive chat workspace.
@@ -113,3 +113,5 @@
 - A02: Immutable transitions, stable-ID snapshot/live deduplication and stale-room guards passed.
 
 - A03: Firebase listener cleanup test passed; live popup verification remains separate.
+
+- A04: HTTP client sends fresh tokens, abort signals and text-only writes; 401 feedback passed.

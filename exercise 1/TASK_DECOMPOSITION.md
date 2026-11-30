@@ -52,7 +52,7 @@
 - [x] B01: Initialize shared React 19 / Express 5 / Mongoose 8 toolchain.
 - [x] B02: Validate environment configuration and document example variables.
 - [x] B03: Implement EvidenceReel schema with numeric counters and timestamps.
-- [ ] B04: Implement GET reels collection and detail routes.
+- [x] B04: Implement GET reels collection and detail routes.
 - [ ] B05: Implement atomic PATCH endorsement and API error handling.
 - [ ] B06: Add MongoDB connection/startup/shutdown lifecycle.
 - [ ] B07: Add non-destructive seed command and deterministic fixture records.
@@ -93,3 +93,5 @@
 - B02: Configuration tests passed; local database uses isolated port 27018 and no credentials are invented.
 
 - B03: Schema tests passed for required fields, local media paths, numeric defaults, min validation, timestamps and indexes.
+
+- B04: GET contract tests passed for stable ordering, valid IDs, malformed IDs and absent records.

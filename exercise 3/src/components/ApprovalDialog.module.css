@@ -1,0 +1,24 @@
+@reference "tailwindcss";
+
+.dialog {
+  @apply fixed m-auto w-[calc(100%-32px)] max-w-lg rounded-2xl border p-7 shadow-2xl;
+  max-height: min(85dvh, 680px);
+  overflow: auto;
+  border-color: #b9ccb0;
+  color: #20352f;
+  background: #fffef9;
+}
+.dialog::backdrop { background: #102a23a8; backdrop-filter: blur(4px); }
+.icon { @apply mb-4 flex h-11 w-11 items-center justify-center rounded-xl; background:#e2edd2;color:#315c35; }
+.eyebrow { @apply text-[10px] font-semibold tracking-[0.15em]; color:#47633c; }
+.dialog h2 { @apply mb-3 mt-3 text-2xl font-semibold tracking-tight; }
+.dialog p,.dialog dl { @apply text-xs leading-7; }
+.dialog dl { @apply my-4; }
+.dialog dt { @apply text-[10px] font-semibold uppercase tracking-wider; color:#53664e; }
+.dialog dd { @apply m-0 font-semibold; }
+.message { @apply max-h-52 overflow-auto whitespace-pre-wrap rounded-lg border p-4 text-sm leading-7; overflow-wrap:anywhere;background:#f0f5e8;border-color:#d0dec3; }
+.actions { @apply mt-5 flex flex-wrap justify-end gap-3; }
+.actions button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold; border-color:#a9bda0;background:#fffef9; }
+.actions .approve { background:#245b48;color:#fff;border-color:#245b48; }
+.actions button:focus-visible,.message:focus-visible { outline:3px solid #bf651e;outline-offset:4px; }
+@media(max-width:420px){.dialog{@apply p-5}.actions button{@apply flex-1}}

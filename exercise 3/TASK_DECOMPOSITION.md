@@ -16,7 +16,7 @@
 - [x] Enforce human-in-the-loop approval.
 - [ ] Prevent unauthorized mutations.
 - [ ] Implement llms.txt.
-- [ ] Integrate Tailwind CSS and Lucide icons.
+- [x] Integrate Tailwind CSS and Lucide icons.
 
 ## Sprint 3
 
@@ -69,7 +69,7 @@
 - [x] B04: Implement client.requestUserInteraction consent before any mutation request.
 - [x] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
 - [x] B06: Register mutation tool with session/room lifecycle and stale-call guards.
-- [ ] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
+- [x] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
 - [ ] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
 - [ ] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
 - [ ] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
@@ -118,3 +118,5 @@
 - B05: Tool waits for consent before calling API, forwards cancellation and ingests the persisted stable ID; denial performs no write.
 
 - B06: Changing rooms cancels pending approval, unregisters the old tool and rejects stale callbacks without sending.
+
+- B07: Tailwind Vite build and approval dialog tests passed; dialogs use CSS Modules, visible focus and 44px controls with imported Lucide icons.

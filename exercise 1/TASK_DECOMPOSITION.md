@@ -59,7 +59,7 @@
 - [x] B08: Add isolated local MongoDB development launcher.
 - [x] B09: Test schema validation and GET routes against real MongoDB.
 - [x] B10: Stress-test simultaneous endorsement requests against real MongoDB.
-- [ ] B11: Verify validation, missing IDs and API error responses.
+- [x] B11: Verify validation, missing IDs and API error responses.
 - [ ] B12: Document verified backend commands, contracts and failure audit.
 
 ## Exercise 1.1 — frontend incremental tasks
@@ -107,3 +107,5 @@
 - B09: Real MongoDB GET/schema/seed tests passed after passing a mutable copy to Mongoose, which decorates upserts with its version key.
 
 - B10: Real MongoDB persisted all 100 simultaneous increments with unique sequential returned counts and exact final total.
+
+- B11: Malformed IDs/JSON, oversized payloads, missing documents/routes and async failure redaction passed.

@@ -15,7 +15,7 @@
 - [x] Validate tool input.
 - [x] Enforce human-in-the-loop approval.
 - [ ] Prevent unauthorized mutations.
-- [ ] Implement llms.txt.
+- [x] Implement llms.txt.
 - [x] Integrate Tailwind CSS and Lucide icons.
 
 ## Sprint 3
@@ -70,7 +70,7 @@
 - [x] B05: Connect approved messages to authenticated API and stable-ID reducer updates.
 - [x] B06: Register mutation tool with session/room lifecycle and stale-call guards.
 - [x] B07: Integrate Tailwind CSS utilities/modules and Lucide icons.
-- [ ] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
+- [x] B08: Publish root-served llms.txt with schemas, rate limits and security policy.
 - [ ] B09: Verify denied, aborted, invalid and unauthorized actions produce no write.
 - [ ] B10: Verify approved action persists/broadcasts once and existing stream recovery works.
 - [ ] B11: Verify two-tab integration, 20+ messages, one socket, keyboard/mobile accessibility.
@@ -120,3 +120,5 @@
 - B06: Changing rooms cancels pending approval, unregisters the old tool and rejects stale callbacks without sending.
 
 - B07: Tailwind Vite build and approval dialog tests passed; dialogs use CSS Modules, visible focus and 44px controls with imported Lucide icons.
+
+- B08: llms.txt schema/endpoint/budget tests passed; public directory distinguishes tool limits, bearer auth and approval rules.

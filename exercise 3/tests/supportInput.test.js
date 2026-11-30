@@ -1,0 +1,3 @@
+import { expect,it } from 'vitest';
+import { supportSchema,validateSupportInput } from '../src/agent/supportInput.js';
+it('validates exact message input and rejects model-supplied approval/identity',()=>{expect(supportSchema.additionalProperties).toBe(false);expect(validateSupportInput({roomId:'appeal',message:' hi '})).toEqual({roomId:'appeal',message:'hi'});for(const input of [null,[],{}, {roomId:'bad',message:'hi'},{roomId:'appeal',message:' '},{roomId:'appeal',message:'a'.repeat(2001)},{roomId:'appeal',message:'hi',confirmed:true},{roomId:'appeal',message:'hi',senderUid:'forged'}])expect(()=>validateSupportInput(input)).toThrow();});

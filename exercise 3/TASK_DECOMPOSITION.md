@@ -12,7 +12,7 @@
 ## Exercise 3.2
 
 - [ ] Implement sendSupportMessage tool.
-- [ ] Validate tool input.
+- [x] Validate tool input.
 - [ ] Enforce human-in-the-loop approval.
 - [ ] Prevent unauthorized mutations.
 - [ ] Implement llms.txt.
@@ -63,7 +63,7 @@
 
 ## Exercise 3.2 incremental tasks
 
-- [ ] B01: Define strict sendSupportMessage input schema and validation.
+- [x] B01: Define strict sendSupportMessage input schema and validation.
 - [ ] B02: Implement cancelable human approval state with deny-by-default decisions.
 - [ ] B03: Build an accessible approval dialog with exact room/message preview.
 - [ ] B04: Implement client.requestUserInteraction consent before any mutation request.
@@ -106,3 +106,5 @@
 - A11: Actual Chrome 158 native getTools/executeTool returned matching search records; logout unregistered the tool; unsupported API retained human search.
 
 - A12: Read-only schema, budgets, provenance, current/legacy API differences and actual native test boundary documented.
+
+- B01: Strict room/message validation rejects unknown fields, client identity and model-supplied confirmation flags.

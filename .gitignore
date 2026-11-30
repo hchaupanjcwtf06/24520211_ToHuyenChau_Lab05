@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+coverage/
+.DS_Store
+
+# Read-only Lab04 reference: never stage or publish this folder.
+/exercise 0/24520211_ToHuyenChau_Lab04/
+/tmp/
+**/playwright-report/
+**/test-results/

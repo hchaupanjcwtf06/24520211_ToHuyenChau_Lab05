@@ -1,0 +1,82 @@
+# Exercise 0 - Task Decomposition
+
+## Objective
+
+Implement pure reducer architecture, split context,
+zero-effect pagination and a responsive evidence dashboard.
+
+## Exercise 0.1
+
+- [ ] Initialize React 19 project.
+- [ ] Implement pure appReducer.
+- [ ] Separate state and dispatch contexts.
+- [ ] Implement theme toggle and DOM synchronization.
+
+## Exercise 0.2
+
+- [ ] Prepare mock evidence data.
+- [ ] Implement EvidenceCard and EvidenceGrid.
+- [ ] Implement derived filtering and pagination.
+- [ ] Implement responsive CSS container queries.
+
+## Sprint 1
+
+- [ ] Integrate the evidence dashboard.
+- [ ] Test reducer purity and pagination.
+- [ ] Verify ThemeToggle using React DevTools Profiler.
+- [ ] Capture screenshots and update documentation.
+
+## Progress Log
+
+- Created initial task decomposition before implementation.
+
+## Execution contract
+
+- Scope: Exercise 0.1, Exercise 0.2 and Sprint 1 (PDF pages 7–9, 22).
+- Read Lab04 as a reference only. Never edit, add, remove or commit anything inside `24520211_ToHuyenChau_Lab04/`.
+- Build the new app directly in `exercise 0/`; one Git repository for all exercises.
+- Keep one shared root `README.md` and `AI_FAILURE_AUDIT.md`.
+- Update this file and commit each completed task; push progress throughout implementation.
+- More than 10 meaningful implementation commits for each of 0.1 and 0.2.
+- User captures evidence screenshots; no evidence PDF is required. Actual verification and user screenshot capture are separate statuses.
+- Fixture-data choice: user approved fake data without an on-screen label. Documentation will describe the fixture provenance; no real incident dates or footage are asserted.
+
+## Exercise 0.1 — incremental commits
+
+- [ ] A01: Initialize React 19 + Vite, lint and build commands.
+- [ ] A02: Define immutable initial state and action contracts.
+- [ ] A03: Implement pure theme and tab reducer transitions.
+- [ ] A04: Verify reducer determinism, immutability and invalid input behavior.
+- [ ] A05: Declare separate state and dispatch contexts.
+- [ ] A06: Implement reducer-backed AppProvider.
+- [ ] A07: Add guarded context hooks and provider tests.
+- [ ] A08: Add dispatch-only accessible ThemeToggle.
+- [ ] A09: Synchronize document theme in a cleanup-safe effect.
+- [ ] A10: Add accessible tab navigation and exercise workspace shell.
+- [ ] A11: Add Profiler regression coverage for dispatch isolation.
+- [ ] A12: Document the Lab04 → Lab05 migration and Exercise 0.1 checks.
+
+## Exercise 0.2 — incremental commits
+
+- [ ] B01: Define approved evidence fixtures with stable document IDs.
+- [ ] B02: Add pure search/player/stage filtering selectors and tests.
+- [ ] B03: Add pure pagination selectors and boundary tests.
+- [ ] B04: Implement filter/page reducer actions and reset invariants.
+- [ ] B05: Add accessible evidence filter controls.
+- [ ] B06: Implement semantic EvidenceCard with stable IDs.
+- [ ] B07: Implement EvidenceGrid with render-derived state.
+- [ ] B08: Implement accessible pagination and page-size controls.
+- [ ] B09: Implement empty results and reset flow.
+- [ ] B10: Add responsive container-query layouts and 44px targets.
+- [ ] B11: Verify integrated filter/pagination and render isolation in a browser.
+- [ ] B12: Document Exercise 0.2 acceptance results and manual evidence steps.
+
+## Final verification
+
+- [ ] Production build, strict lint and meaningful automated checks pass.
+- [ ] ThemeToggle does not render during page/filter changes (React Profiler).
+- [ ] Desktop/mobile layout, keyboard behavior and theme switching checked.
+- [ ] Lab04 file hashes match the read-only baseline and no Lab04 paths are tracked.
+- [ ] Shared README and AI audit reflect actual results and limitations.
+- [ ] All work committed and pushed to the specified GitHub repository.
+- [ ] Screenshot evidence delegated to the user (no evidence PDF).

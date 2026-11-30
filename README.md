@@ -50,3 +50,70 @@ The old people/forum screens are references, not Exercise 0 deliverables. Exerci
 Run Vite in development mode and visit `http://127.0.0.1:5173/?profile=1`. The console prints real React `<Profiler>` mount/update callbacks for ThemeToggle. Development StrictMode can cause more than one initial mount observation; compare the baseline with subsequent page changes, rather than requiring a specific mount count.
 
 For the requested React DevTools screenshot: open the Profiler tab, enable “Record why each component rendered”, record, change archive pages, and stop. ThemeToggle should have no update renders. Automated React Profiler verification is implemented; the user's DevTools recording/screenshots are captured separately.
+
+## Exercise 0.2 · Evidence dashboard
+
+The archive includes 12 local evidence records, search, player/stage filters, 3/6/9 records per page, previous/next and numbered pages, empty-result recovery, native card disclosures, dark/light themes, and keyboard navigation.
+
+| PDF requirement | Implementation |
+| --- | --- |
+| Array source data initialized correctly | Immutable `evidenceList` fixture array in `src/state/initialState.js` |
+| Zero-effect filtering and pagination | Pure `filterEvidence` / `paginateEvidence`; `useMemo` derives filters during render; `EvidenceGrid` slices during render |
+| No stale page after filter changes | Filter and page-size reducer actions reset `currentPage` in the same transition |
+| Safe empty/oversized pages | `Math.max(1, Math.ceil(...))`, pure page clamping, zero item bounds |
+| Stable document keys | `key={clip._id}`; reorder test preserves each card's disclosure state |
+| Responsive Sprint 1 shell | CSS container queries for the allocated workspace and evidence-grid widths; 3/2/1 columns |
+| No rigid 800px canvas | Fluid grid, `minmax(0, 1fr)`, `clamp()` heading, `min-height: 100dvh` |
+| Accessible input/action controls | Native controls, visible labels, `aria-pressed`, `aria-current`, polite result announcements, focus outlines, skip link, minimum 44×44px targets |
+| ThemeToggle isolated from page shifts | Dispatch-only memoized consumer; real React Profiler checks in component tests and Chrome |
+
+No source array is copied into a second `useState` via an effect. The only application `useEffect` synchronizes the document theme. Since Exercise 0 uses local synchronous fixtures and makes no HTTP requests, no artificial fetching effect or AbortController is introduced. Fetch cancellation belongs with a real asynchronous data source when it is added in a later exercise.
+
+### Fixture provenance and scope
+
+The user explicitly approved fake data and no on-screen fixture label. Titles, durations, map/stage assignments and notes are local fixtures for testing this interface. The three landscape previews are original SVG illustrations in `EvidenceCard.jsx`; they are not footage captures. No real ban chronology, tournament statistics or verified telemetry is asserted by these fixtures. No remote image, API credential, authentication service or video backend is needed for Exercise 0.
+
+Exercises 1–3 (video playback, atomic counters, real-time chat, authentication and WebMCP) remain separate work. This implementation prepares the reducer/context structure they can extend.
+
+## Verification results
+
+Verified on the provided Windows environment with installed Google Chrome:
+
+| Check | Result |
+| --- | --- |
+| `npm.cmd run lint` | Passed with zero warnings (ESLint 10) |
+| `npm.cmd test` | 55 passed across 17 unit/integration test files |
+| `npm.cmd run build` | Vite production build passed |
+| Responsive Chrome checks | 5 passed: 1440/1024/390/320px plus independent container resizing |
+| Browser workflows | 3 passed: full archive flow/Profiler, keyboard use, reduced-motion preference |
+| axe automated accessibility | 5 passed: desktop/mobile dark/light with open details, empty results and guide |
+| Visual QA | Dark/light desktop and mobile captures inspected; no clipped text or overlapping layout observed |
+| Lab04 boundary | 654 file paths and SHA-256 hashes match the pre-implementation baseline; 0 tracked reference paths |
+
+The 13 browser checks were executed in focused runs. Automated axe checks do not constitute a complete manual WCAG audit or a Lighthouse score claim.
+
+To repeat browser verification, install Google Chrome and run:
+
+```powershell
+cd "exercise 0"
+npm.cmd run test:browser
+```
+
+The Playwright runner starts its own local Vite server on port 5173, uses the installed Chrome channel, and leaves generated traces/reports ignored by Git. Optional QA captures can be enabled with `$env:CAPTURE_QA = '1'`; captures go into the ignored root `tmp/` directory. No PDF evidence is generated.
+
+### User screenshot checklist
+
+Capture the submission evidence in your own browser:
+
+1. Open the archive at desktop width and show the two separate Context providers in React DevTools Components.
+2. Record a Profiler session while moving from page 1 to page 2. Select ThemeToggle and show that it has no update render. `/?profile=1` also exposes actual Profiler callbacks in the development console.
+3. Filter by Himass, choose a round, and search a map. Show correct counts and automatic return to page 1.
+4. Search an unmatched term, show the empty state, then use “Đặt lại bộ lọc”.
+5. Show the one-column mobile layout, the light theme and the keyboard focus outline.
+6. Show Git history and the continuously updated [task decomposition](exercise%200/TASK_DECOMPOSITION.md).
+
+User DevTools recordings and submission screenshots are delegated to the user, as requested. Their capture is not falsely reported as an automated result.
+
+## Git history
+
+The history contains an initial planning commit, 12 incremental Exercise 0.1 commits (`ex0.1`), and 12 incremental Exercise 0.2 commits (`ex0.2`). Every implementation task updates its task decomposition before commit and is pushed to the shared GitHub repository. Review the actual history with `git log --oneline`; neither the ignored Lab04 reference nor dependencies/build outputs are published.

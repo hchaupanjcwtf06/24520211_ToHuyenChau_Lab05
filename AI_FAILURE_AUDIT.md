@@ -72,3 +72,12 @@ The initial ESLint 9 install warned that the major version was out of support. U
 - Root cause: the explicit ARIA name replaced native visible text but omitted the visible `/ 05` edition, affecting speech-control label matching.
 - Corrected diff: remove the unnecessary `aria-label`; let the complete visible link text provide its accessible name. Add a component regression assertion for that visible name.
 - Verification: all five accessibility checks passed after the fix (desktop/mobile, dark/light, empty results and guide); all 55 unit/integration tests and strict lint passed. No axe rule is disabled or excluded.
+
+## Exercise 0 final verification
+
+- Pure reducer and source-array initialization: verified by deterministic replay, deep-freeze, invalid-action and state-transition tests.
+- Pagination: derived during render, correct first/last/empty/stale pages; no secondary synchronization effect.
+- Split Context: independent state/dispatch values; stable dispatch-only ThemeToggle verified with actual React Profiler callbacks during page and filter updates.
+- Responsive and accessibility: 13 focused Chrome checks passed; visual QA inspected desktop/mobile dark/light. No Lighthouse score or complete manual WCAG audit is claimed.
+- Lab04: all 654 files match the pre-implementation path/hash manifest; zero reference files tracked by Git.
+- Submission evidence: user captures screenshots and DevTools recordings; no evidence PDF generated.

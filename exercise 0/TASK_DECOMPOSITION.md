@@ -14,17 +14,17 @@ zero-effect pagination and a responsive evidence dashboard.
 
 ## Exercise 0.2
 
-- [ ] Prepare mock evidence data.
-- [ ] Implement EvidenceCard and EvidenceGrid.
-- [ ] Implement derived filtering and pagination.
-- [ ] Implement responsive CSS container queries.
+- [x] Prepare mock evidence data.
+- [x] Implement EvidenceCard and EvidenceGrid.
+- [x] Implement derived filtering and pagination.
+- [x] Implement responsive CSS container queries.
 
 ## Sprint 1
 
-- [ ] Integrate the evidence dashboard.
-- [ ] Test reducer purity and pagination.
-- [ ] Verify ThemeToggle using React DevTools Profiler.
-- [ ] Capture screenshots and update documentation.
+- [x] Integrate the evidence dashboard.
+- [x] Test reducer purity and pagination.
+- [x] Verify ThemeToggle using real React Profiler instrumentation; DevTools recording delegated to the user.
+- [x] Update documentation and delegate submission screenshot capture to the user (no evidence PDF).
 
 ## Progress Log
 
@@ -69,17 +69,26 @@ zero-effect pagination and a responsive evidence dashboard.
 - [x] B09: Implement empty results and reset flow.
 - [x] B10: Add responsive container-query layouts and 44px targets.
 - [x] B11: Verify integrated filter/pagination and render isolation in a browser.
-- [ ] B12: Document Exercise 0.2 acceptance results and manual evidence steps.
+- [x] B12: Document Exercise 0.2 acceptance results and manual evidence steps.
 
 ## Final verification
 
-- [ ] Production build, strict lint and meaningful automated checks pass.
-- [ ] ThemeToggle does not render during page/filter changes (React Profiler).
-- [ ] Desktop/mobile layout, keyboard behavior and theme switching checked.
-- [ ] Lab04 file hashes match the read-only baseline and no Lab04 paths are tracked.
-- [ ] Shared README and AI audit reflect actual results and limitations.
-- [ ] All work committed and pushed to the specified GitHub repository.
-- [ ] Screenshot evidence delegated to the user (no evidence PDF).
+- [x] Production build, strict lint and meaningful automated checks pass.
+- [x] ThemeToggle does not render during page/filter changes (React Profiler).
+- [x] Desktop/mobile layout, keyboard behavior and theme switching checked.
+- [x] Lab04 file hashes match the read-only baseline and no Lab04 paths are tracked.
+- [x] Shared README and AI audit reflect actual results and limitations.
+- [x] All work committed and pushed to the specified GitHub repository.
+- [x] Screenshot evidence delegated to the user (no evidence PDF).
+
+### Final acceptance record
+
+- 55 unit/integration tests across 17 files, strict ESLint and production build passed.
+- 13 focused Chrome checks passed: 5 responsive, 3 workflow/keyboard/motion, 5 axe accessibility.
+- Real React Profiler callbacks prove no ThemeToggle update during pagination, filtering and page-size changes.
+- Desktop/mobile dark/light captures visually inspected during QA. Submission screenshots and the DevTools recording belong to the user.
+- Read-only Lab04 comparison: 654 original files, 654 current files, zero SHA-256/path differences; no tracked Lab04 file.
+- Commit sequence: one initial plan, A01–A12 (12 commits), B01–B12 (12 commits). Each completed task includes this file and is pushed.
 
 - A01: Strict lint, entry-point test and production build passed; Lab04 excluded from tool discovery.
 
@@ -126,3 +135,5 @@ zero-effect pagination and a responsive evidence dashboard.
 - B10: Five Chrome checks passed at 1440/1024/390/320px and an independently resized container; desktop/mobile screenshots visually inspected.
 
 - B11: Chrome workflow, keyboard and reduced-motion checks passed; five axe checks passed; all 55 unit/integration tests, strict lint and build passed. Fixed the observed brand-label mismatch.
+
+- B12: Shared README and audit finalized with 55 tests, 13 focused Chrome checks, user screenshot instructions and the unchanged 654-file Lab04 boundary.

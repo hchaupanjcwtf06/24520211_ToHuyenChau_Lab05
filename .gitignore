@@ -13,3 +13,4 @@ coverage/
 /tmp/
 **/playwright-report/
 **/test-results/
+/exercise 1/.local-data/
